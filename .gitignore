@@ -12,6 +12,9 @@ data/
 montage2-alpine/Montage-master/
 montage2-alpine/Montage-master-old/
 
+# Python bytecode
+__pycache__/
+
 # Build artifacts
 *.o
 *.a

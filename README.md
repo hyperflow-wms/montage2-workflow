@@ -16,7 +16,8 @@ montage2-workflow/
 │   └── montage6-worker/    # Montage 6.0 worker
 ├── workflow-generator/      # Workflow generation tools
 ├── data-container/         # Data container configuration
-└── scripts/                # Utility scripts
+├── scripts/                # Utility scripts
+└── tests/                  # Tests
 ```
 
 ## Docker Images and Tagging Schema
@@ -89,6 +90,10 @@ sudo ./scripts/download_fits_files.sh data/rc.txt
 
 (sudo may be necessary due to root/root ownership of the `data` subfolder)
 
+The script saves the images in the current directory. It goes through the whole list even when some downloads fail. A download fails when the server answers with an error, with something that is not a FITS file, such as an HTML page, or with an incomplete gzip file. The script prints the names of all failed files at the end and exits with a non-zero code. It saves nothing from a failed download, and never deletes a file that is already there under the image's name.
+
+You can run the script again: it keeps the valid files and downloads those that are missing or invalid. An invalid file stays in place, and is reported on every run, until a valid download replaces it.
+
 ## Running Workflows
 
 The worker containers are provided to run workflows in a distributed infrastructure, e.g. using the [HyperFlow Kubernetes deployment](https://github.com/hyperflow-wms/hyperflow-k8s-deployment).
@@ -119,6 +124,14 @@ docker run -d --name redis redis --bind 127.0.0.1
 - Based on Debian Bookworm with Node.js 20 LTS
 - Includes GCC 10+ compatibility patches (`-fcommon` flag)
 - See [base-images/montage6/README.md](base-images/montage6/README.md) for details
+
+## Tests
+
+The tests need Python 3.9 or later, `bash`, `wget` and `gzip`, and no network access. Run them in the top directory of the repository:
+
+```bash
+python3 -m unittest discover -s tests
+```
 
 ## Compile Montage to run on AWS Lambda
 
