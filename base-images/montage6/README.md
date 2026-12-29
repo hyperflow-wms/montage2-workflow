@@ -12,6 +12,16 @@ modules fail to link with "multiple definition" errors. `changes.patch` adds
 `Montage/Makefile.LINUX`, the affected `MontageLib` modules, `lib/src/coord`,
 and the `util` tools.
 
+## mDiffFit patch
+
+`changes.patch` also changes `mDiffFit` (`grid/Pegasus/mDiffFit.c`) to exit 0
+when `mFitplane` reports "Too few pixels to fit". This happens when two images
+overlap in a strip only one pixel wide or high, which can occur in any large
+mosaic. The HyperFlow charts stop a workflow at its first failed task, so a
+non-zero exit code would end the run. The status file still says
+`stat="ERROR"`, and `mConcatFit` leaves such a pair out of its fit table. Every
+other `mFitplane` error makes `mDiffFit` exit 1.
+
 ## Tool check
 
 Montage's build does not stop when a module fails. `MontageLib/Makefile` runs
