@@ -50,39 +50,39 @@ IRSA_ROWS = """\
 """
 IRSA_LIST = IRSA_HEADER + IRSA_ROWS
 
-# raw.tbl as mDAGTbls makes it from that list. The third image is a sliver.
+# raw.tbl as mDAGTbls makes it from that list. The fourth image is a sliver.
 RAW_TABLE = r"""\datatype=fitshdr
 | cntr|  ctype1|  ctype2|naxis1|naxis2|    crval1|    crval2|    crpix1|    crpix2|     cdelt1|     cdelt2|  crota2|equinox|                               file|
 |  int|    char|    char|   int|   int|    double|    double|    double|    double|     double|     double|  double|    int|                               char|
-     1 RA---TAN DEC--TAN     77    113  80.900000 -69.000000    1946.23     754.29 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0870080.fits
-     2 RA---TAN DEC--TAN     56    113  80.900000 -69.000000    1950.00     660.06 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0870092.fits
-     3 RA---TAN DEC--TAN      1      3  80.900000 -69.000000    1950.00     581.23 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0880174.fits
-     4 RA---TAN DEC--TAN     27    104  80.900000 -69.000000    1950.00     682.23 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0880186.fits
-     5 RA---TAN DEC--TAN     76    113  80.900000 -69.000000    1928.95     669.68 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0800186.fits
+     1 RA---TAN DEC--TAN     76    113  80.900000 -69.000000    1928.95     669.68 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0800186.fits
+     2 RA---TAN DEC--TAN     77    113  80.900000 -69.000000    1946.23     754.29 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0870080.fits
+     3 RA---TAN DEC--TAN     56    113  80.900000 -69.000000    1950.00     660.06 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0870092.fits
+     4 RA---TAN DEC--TAN      1      3  80.900000 -69.000000    1950.00     581.23 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0880174.fits
+     5 RA---TAN DEC--TAN     27    104  80.900000 -69.000000    1950.00     682.23 -0.00277778  0.00277778  0.00000    2000 2mass-atlas-981208s-j0880186.fits
 """
 
 # diffs.tbl as mOverlaps makes it without the sliver
 DIFFS_TABLE = """\
 | cntr1 | cntr2 |                             plus |                            minus |         diff             |
 | int   | int   |                             char |                             char |         char             |
+       0       1 2mass-atlas-981208s-j0800186.fits  2mass-atlas-981208s-j0870080.fits  diff.000000.000001.fits
+       0       2 2mass-atlas-981208s-j0800186.fits  2mass-atlas-981208s-j0870092.fits  diff.000000.000002.fits
+       0       3 2mass-atlas-981208s-j0800186.fits  2mass-atlas-981208s-j0880186.fits  diff.000000.000003.fits
        1       2 2mass-atlas-981208s-j0870080.fits  2mass-atlas-981208s-j0870092.fits  diff.000001.000002.fits
        1       3 2mass-atlas-981208s-j0870080.fits  2mass-atlas-981208s-j0880186.fits  diff.000001.000003.fits
-       1       4 2mass-atlas-981208s-j0870080.fits  2mass-atlas-981208s-j0800186.fits  diff.000001.000004.fits
        2       3 2mass-atlas-981208s-j0870092.fits  2mass-atlas-981208s-j0880186.fits  diff.000002.000003.fits
-       2       4 2mass-atlas-981208s-j0870092.fits  2mass-atlas-981208s-j0800186.fits  diff.000002.000004.fits
-       3       4 2mass-atlas-981208s-j0880186.fits  2mass-atlas-981208s-j0800186.fits  diff.000003.000004.fits
 """
 
 # the images that the workflow uses, and their URLs
 USED = {
+    "2mass-atlas-981208s-j0800186.fits":
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/981208s/s080/image/ji0800186.fits.gz",
     "2mass-atlas-981208s-j0870080.fits":
         "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/981208s/s087/image/ji0870080.fits.gz",
     "2mass-atlas-981208s-j0870092.fits":
         "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/981208s/s087/image/ji0870092.fits.gz",
     "2mass-atlas-981208s-j0880186.fits":
         "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/981208s/s088/image/ji0880186.fits.gz",
-    "2mass-atlas-981208s-j0800186.fits":
-        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/981208s/s080/image/ji0800186.fits.gz",
 }
 
 # two rows of the archive's lists of DSS images, for different centres
@@ -132,8 +132,9 @@ class ImageListTest(unittest.TestCase):
         # the table is read back from its text, as Montage reads it
         images = image_tables.Table(str(table)).records()
         self.assertEqual([image["cntr"] for image in images], ["1", "2", "3", "4", "5", "6"])
-        self.assertEqual(images[1], {
-            "cntr": "2", "ctype1": "RA---SIN", "ctype2": "DEC--SIN", "naxis1": "512", "naxis2": "1024",
+        self.assertEqual([image["file"] for image in images], sorted(image["file"] for image in images))
+        self.assertEqual(images[3], {
+            "cntr": "4", "ctype1": "RA---SIN", "ctype2": "DEC--SIN", "naxis1": "512", "naxis2": "1024",
             "crval1": "96.994894", "crval2": "-69.492765", "crpix1": "256.500000", "crpix2": "512.500000",
             "cdelt1": "-0.000278", "cdelt2": "0.000278", "crota2": "-0.048823",
             "URL": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/981208s/s088/image/ji0880162.fits.gz",
@@ -148,6 +149,11 @@ class ImageListTest(unittest.TestCase):
 
         self.assertEqual([image["cntr"] for image in images], ["1", "2", "3", "4", "5", "6"])
         self.assertEqual(len({image["file"] for image in images}), 6)
+
+    def test_an_incomplete_2mass_list_is_an_error(self):
+        with service_sends(IRSA_LIST.replace("'OK'", "'OVERFLOW'")):
+            with self.assertRaisesRegex(image_tables.ImageError, "QUERY_STATUS = OVERFLOW"):
+                image_tables.image_list("2mass", "j", "80.9 -69.0", 10)
 
     def test_gives_each_dss_image_its_own_position(self):
         with service_sends(DSS_LIST) as service:
@@ -213,16 +219,16 @@ class FilterTest(unittest.TestCase):
 
         image_tables.drop_slivers(*paths)
 
-        # the third row is gone, and the last two have moved up
+        # the fourth image is gone, and the others have the numbers 0 to 3
         lines = RAW_TABLE.splitlines()
-        expected = lines[:5] + ["     3" + lines[6][6:], "     4" + lines[7][6:]]
+        expected = lines[:3] + [f"     {number}" + lines[row][6:] for number, row in enumerate([3, 4, 5, 7])]
         for path, letter in zip(paths, ["", "p", "c"]):
             self.assertEqual(pathlib.Path(path).read_text().splitlines(),
                              [line.replace(" 2mass", f" {letter}2mass") for line in expected])
 
     def test_a_region_without_images_is_an_error(self):
         lines = RAW_TABLE.splitlines(keepends=True)
-        for kind, text in ("slivers only", "".join(lines[:3] + lines[5:6])), ("no rows", "".join(lines[:3])):
+        for kind, text in ("slivers only", "".join(lines[:3] + lines[6:7])), ("no rows", "".join(lines[:3])):
             with self.subTest(kind):
                 path = self.table("raw.tbl", text)
                 with self.assertRaisesRegex(image_tables.ImageError, "no image covers the region"):
@@ -231,7 +237,7 @@ class FilterTest(unittest.TestCase):
     def test_uses_only_the_images_in_raw_tbl(self):
         images = self.table("images.tbl", DSS_LIST)
         raw = self.table("raw.tbl", RAW_TABLE.splitlines()[1] + "\n"
-                         + RAW_TABLE.splitlines()[3].replace("2mass-atlas-981208s-j0870080", "poss2ukstu_red_001_001"))
+                         + RAW_TABLE.splitlines()[3].replace("2mass-atlas-981208s-j0800186", "poss2ukstu_red_001_001"))
 
         self.assertEqual(image_tables.used_images(images, raw), [
             ("poss2ukstu_red_001_001", "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red"
@@ -298,10 +304,11 @@ class GeneratorTest(unittest.TestCase):
                 return stop.code, output.getvalue()
 
     def tasks(self, name):
-        """The tasks of one kind, each as the file names in its arguments and its input files."""
+        """The tasks of one kind, each as its arguments and its input files."""
         dax = "{http://pegasus.isi.edu/schema/DAX}"
         jobs = xml.etree.ElementTree.parse("data/montage.dax").iter(dax + "job")
-        return [([file.get("name") for file in job.find(dax + "argument")],
+        return [("".join((part.get("name") or part.text or "") + (part.tail or "")
+                         for part in job.find(dax + "argument").iter()).split(),
                  {use.get("name") for use in job.iter(dax + "uses") if use.get("link") == "input"})
                 for job in jobs if job.get("name") == name]
 
@@ -316,16 +323,29 @@ class GeneratorTest(unittest.TestCase):
         self.assertEqual(self.generate()[0], 0)
 
         self.assertEqual(self.tasks("mBgModel"), [
-            (["1-projected.tbl", "1-fits.tbl", "1-corrections.tbl"], {"1-projected.tbl", "1-fits.tbl"})])
+            (["-i", "100000", "1-projected.tbl", "1-fits.tbl", "1-corrections.tbl"],
+             {"1-projected.tbl", "1-fits.tbl"})])
+
+    def test_mProject_keeps_to_the_pixel_grid_of_the_mosaic(self):
+        self.assertEqual(self.generate()[0], 0)
+
+        # with -X, mProject would shift the grid by a fraction of a pixel
+        header = "region-projection.hdr"
+        self.assertEqual(self.tasks("mProject"), [([name, "p" + name, header], {name, header}) for name in USED])
+        self.assertIn(header + ' "file://', pathlib.Path("data/rc.txt").read_text())
+        self.assertIn(" region-oversized.hdr ", self.tools.call_args_list[0][0][0])  # mDAGTbls
+        for arguments, inputs in self.tasks("mDiffFit"):
+            self.assertEqual(arguments[-1], "region-oversized.hdr")
+            self.assertEqual([name for name in inputs if name.endswith(".hdr")], ["region-oversized.hdr"])
 
     def test_uses_and_numbers_the_images_left_without_the_sliver(self):
         self.assertEqual(self.generate()[0], 0)
 
         for table, letter in ("raw", ""), ("projected", "p"), ("corrected", "c"):
             images = image_tables.read_table(f"data/1-{table}.tbl").records()
-            self.assertEqual([image["cntr"] for image in images], ["1", "2", "3", "4"], table)
+            self.assertEqual([image["cntr"] for image in images], ["0", "1", "2", "3"], table)
             self.assertEqual([image["file"] for image in images], [letter + name for name in USED], table)
-        self.assertEqual([files[0] for files, _ in self.tasks("mProject")], list(USED))
+        self.assertEqual([arguments[0] for arguments, _ in self.tasks("mProject")], list(USED))
         entries = [line.split() for line in pathlib.Path("data/rc.txt").read_text().splitlines()]
         self.assertEqual({name: url.strip('"') for name, url, pool in entries if pool == 'pool="ipac"'}, USED)
         self.assertEqual([len(self.tasks(name)) for name in ("mDiffFit", "mBackground")], [6, 4])
@@ -350,14 +370,19 @@ EQUINOX = 2000
 END
 """
         cases = {
-            (): (("10800", "5400.500000", "0.000277778"), ("13800", "6900.500000", "0.000277778")),
-            ("--pixel", "6"): (("1800", "900.500000", "0.001666668"), ("2300", "1150.500000", "0.001666668")),
+            (): (("10800", "5400.500000", "0.000277778"), ("13800", "6900.500000", "0.000277778"),
+                 ("16200", "8100.500000", "0.000277778")),
+            ("--pixel", "6"): (("1800", "900.500000", "0.001666668"), ("2300", "1150.500000", "0.001666668"),
+                               ("2700", "1350.500000", "0.001666668")),
+            ("--pixel", "7"): (("1543", "772.000000", "0.001944446"), ("1971", "986.000000", "0.001944446"),
+                               ("2315", "1158.000000", "0.001944446")),
         }
-        for options, (region, oversized) in cases.items():
+        for options, (region, oversized, projection) in cases.items():
             with self.subTest(options):
                 self.assertEqual(self.generate(*options, center="246.8 -24.5", degrees="3")[0], 0)
                 self.assertEqual(pathlib.Path("data/region.hdr").read_text(), header.format(*region))
                 self.assertEqual(pathlib.Path("data/region-oversized.hdr").read_text(), header.format(*oversized))
+                self.assertEqual(pathlib.Path("data/region-projection.hdr").read_text(), header.format(*projection))
                 shutil.rmtree("data")
 
     def test_rejects_a_pixel_size_that_is_not_positive(self):
@@ -366,6 +391,17 @@ END
                 status, output = self.generate("--pixel", pixel)
                 self.assertEqual(status, 2)
                 self.assertIn("--pixel", output.splitlines()[-1])
+                self.assertFalse(os.path.exists("data"))
+
+    def test_rejects_options_that_make_no_workflow(self):
+        for options, degrees, message in [
+                (("--pixel", "10"), "0.001", "no pixels"),
+                (("--band", "2MASS:J:green"), "10", "the same band is given twice"),
+                (("--work-dir", "."), "10", "unrecognized arguments: --work-dir")]:
+            with self.subTest(options):
+                status, output = self.generate(*options, degrees=degrees)
+                self.assertEqual(status, 2)
+                self.assertIn(message, output.splitlines()[-1])
                 self.assertFalse(os.path.exists("data"))
 
     def test_stops_when_there_is_no_list(self):
@@ -379,12 +415,13 @@ END
 
 class GenerateWorkflowTest(unittest.TestCase):
     def test_stops_at_the_step_that_fails(self):
-        for failing in "montage-workflow.py", "hflow-convert-dax":
+        for failing in "montage-workflow.py", "hflow-convert-dax", "editWorkflow.py":
             with self.subTest(failing), tempfile.TemporaryDirectory() as folder:
                 os.mkdir(folder + "/data")
+                pathlib.Path(folder, "data", "montage.dax").touch()
                 for step in "montage-workflow.py", "hflow-convert-dax", "editWorkflow.py":
                     script = pathlib.Path(folder, step)
-                    script.write_text(f"#!/bin/sh\necho {step} >&2\n" + "exit 3\n" * (step == failing))
+                    script.write_text(f"#!/bin/sh\necho graph\necho {step} >&2\n" + "exit 3\n" * (step == failing))
                     script.chmod(0o755)
 
                 result = subprocess.run(
@@ -394,6 +431,7 @@ class GenerateWorkflowTest(unittest.TestCase):
 
                 self.assertEqual(result.returncode, 3)
                 self.assertEqual(result.stdout.splitlines()[-1], failing)
+                self.assertFalse(os.path.exists(folder + "/data/workflow.json"))
 
 
 class ListService(http.server.BaseHTTPRequestHandler):

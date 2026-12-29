@@ -82,7 +82,7 @@ You can also directly use the `hyperflowwms/montage2-generator` image to generat
 The bulk of workflow input data are images in the `fits` format which can be downloaded after the workflow has been generated:
 
 ```bash
-sudo ./scripts/download_fits_files.sh data/rc.txt
+(cd data && sudo ../scripts/download_fits_files.sh rc.txt)
 ```
 
 (sudo may be necessary due to root/root ownership of the `data` subfolder)

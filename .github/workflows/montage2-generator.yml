@@ -53,7 +53,8 @@ jobs:
       - name: Check the tools
         run: |
           docker run --rm hyperflowwms/montage2-generator sh -c '
-            for tool in mProject mDAGTbls mOverlaps hflow-convert-dax python3; do
+            for tool in mProject mDAGTbls mOverlaps hflow-convert-dax python3 \
+                generate-workflow montage-workflow.py editWorkflow.py; do
               command -v "$tool" || { echo "MISSING $tool"; exit 1; }
             done
             python3 -c "import astropy"'

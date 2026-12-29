@@ -107,6 +107,10 @@ def check_list(needed, answer):
     if not table.columns:
         words = html.unescape(re.sub("<[^>]*>", " ", answer)).split()
         raise ImageError("the list service did not send a table: " + " ".join(words)[:300])
+    # with OVERFLOW, IRSA sends only a part of the list
+    status = re.search(r"^\\QUERY_STATUS *= *'?(\w+)", "\n".join(table.header), re.M)
+    if status and status[1] != "OK":
+        raise ImageError("the list service reports QUERY_STATUS = " + status[1])
     missing = [name for name in needed if name not in table.columns]
     if missing:
         raise ImageError("the list of images has no column " + ", ".join(missing))
@@ -127,7 +131,8 @@ def convert_2mass(band, answer):
         images[name] = [record[column] for column in IRSA_IMAGE] + [url, name]
 
     lines = [LIST_COLUMNS]
-    lines += [[str(number)] + image for number, image in enumerate(images.values(), 1)]
+    # by name, because the service sends the images in a different order each time
+    lines += [[str(number)] + images[name] for number, name in enumerate(sorted(images), 1)]
     widths = [max(map(len, column)) for column in zip(*lines)]
     lines = [[value.rjust(width) for value, width in zip(line, widths)] for line in lines]
     return Table("\n".join(["|" + "|".join(lines[0]) + "|"]
@@ -152,7 +157,7 @@ def drop_slivers(raw, projected, corrected):
     Drop the images that mDAGTbls clipped to a single pixel row or column at
     the region's edge, because mOverlaps fails on them. The three tables list
     the same images. mBgModel takes an image's number for its place in the
-    table, so the images that are left are numbered from 1 without gaps.
+    table, counted from 0, so the images that are left get these numbers.
     """
     paths = [raw, projected, corrected]
     tables = [read_table(path) for path in paths]
@@ -162,7 +167,7 @@ def drop_slivers(raw, projected, corrected):
         raise ImageError("no image covers the region")
     for path, table in zip(paths, tables):
         table.rows = list(itertools.compress(table.rows, keep))
-        table.replace("cntr", range(1, len(table.rows) + 1))
+        table.replace("cntr", range(len(table.rows)))
         with open(path, "w") as f:
             f.write(str(table))
 

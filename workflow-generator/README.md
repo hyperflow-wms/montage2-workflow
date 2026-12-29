@@ -12,8 +12,8 @@ docker run -v $PWD:/workdir hyperflowwms/montage2-generator sh -c 'cd /workdir &
 
 - `--center`: the center of the mosaic, as right ascension and declination in degrees (J2000), such as `"56.5 23.75"`. Names of objects are not accepted.
 - `--degrees`: the length of the mosaic's side in degrees.
-- `--band`: a band as `survey:band:color`; repeat it for each band. The survey is `2mass`, with the bands `j`, `h` and `k`, or `dss`, with bands such as `DSS2B`, `DSS2R` and `DSS2IR`.
-- `--pixel`: the pixel size of the mosaic in arcsec, 1 by default. Larger pixels make a smaller mosaic of the same region. The final `mViewer` tasks need about 20 bytes of memory per pixel of the mosaic, so 3 degrees at 1 arcsec (10,800 x 10,800 pixels) take about 2.3 GB.
+- `--band`: a band as `survey:band:color`; repeat it for each band, but give no band twice. The survey is `2mass`, with the bands `j`, `h` and `k`, or `dss`, with bands such as `DSS2B`, `DSS2R` and `DSS2IR`.
+- `--pixel`: the pixel size of the mosaic in arcsec, 1 by default. Larger pixels make a smaller mosaic of the same region, but above 1 arcsec the background matching is not reliable: every task can exit with 0 and the mosaic still be wrong. In tests with a local build of the released Montage 6.0, not with the published worker image, a 0.5 degree mosaic of the 2MASS band `j` had visible steps in brightness at 6 arcsec: 47 of its 272 overlaps got no fit, and 24 others a wrong one. In 0.5 degree DSS mosaics at 2 and 6 arcsec, no overlap got a fit. At 16 arcsec, the overlaps of 2MASS images are only a few pixels wide, which is too narrow in any case. The final `mViewer` tasks need about 20 bytes of memory per pixel of the mosaic, so 3 degrees at 1 arcsec (10,800 x 10,800 pixels) take about 2.3 GB.
 
 ## Output
 
@@ -26,6 +26,8 @@ The generator creates the folder `data` in the current directory. It stops if th
 The generator needs network access. It gets the list of 2MASS images from the image service of IRSA, and the list of DSS images from the Montage archive. If a service answers with an error, with something that is not a list of images or with an empty list, the generator prints what is wrong, exits with a non-zero code and creates no `workflow.json`.
 
 The workflow projects the images that overlap the mosaic or a margin of 1500 arcsec around it. The margin helps to match the brightness of neighboring images. DSS images always cover the mosaic itself, but not all of the margin.
+
+Three headers describe the mosaic, on the same pixel grid: `region.hdr` is the mosaic itself, `region-oversized.hdr` adds the margin, and `region-projection.hdr` is another 1200 arcsec wider on each side. All three are inputs of the workflow; only the `mProject` tasks read the last one. It is that wide so that it holds the whole of every 2MASS image that touches the margin: `mProject` fails when its header cuts an image down to a strip of a few pixels.
 
 ## Tests
 

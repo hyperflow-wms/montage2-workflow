@@ -23,6 +23,7 @@ a color image.
 
 import os
 import argparse
+import math
 import re
 import subprocess
 import sys
@@ -123,52 +124,35 @@ def generate_region_hdr(dax, center, degrees, pixel):
     crpix = (naxis + 1) / 2.0
     margin_pixels = int(margin / pixel + 0.5)
 
-    f = open("data/region.hdr", "w")
-    f.write("SIMPLE  = T\n")
-    f.write("BITPIX  = -64\n")
-    f.write("NAXIS   = 2\n")
-    f.write("NAXIS1  = %d\n" %(naxis))
-    f.write("NAXIS2  = %d\n" %(naxis))
-    f.write("CTYPE1  = 'RA---TAN'\n")
-    f.write("CTYPE2  = 'DEC--TAN'\n")
-    f.write("CRVAL1  = %.6f\n" %(crval1))
-    f.write("CRVAL2  = %.6f\n" %(crval2))
-    f.write("CRPIX1  = %.6f\n" %(crpix))
-    f.write("CRPIX2  = %.6f\n" %(crpix))
-    f.write("CDELT1  = %.9f\n" %(-cdelt))
-    f.write("CDELT2  = %.9f\n" %(cdelt))
-    f.write("CROTA2  = %.6f\n" %(0.0))
-    f.write("EQUINOX = %d\n" %(2000))
-    f.write("END\n")
-    f.close()
+    # region.hdr is the output. The steps before the background correction use an oversized
+    # region, because the margin helps to match the backgrounds. mProject drops the pixels that
+    # the edge of its template cuts, and fails when it keeps none. So its own template is
+    # wider than the oversized region by more than the diagonal of a 2MASS image, which is
+    # 1145 arcsec. All three have the same pixel grid, because they differ by whole pixels.
+    for name, extra in [("region.hdr", 0),
+                        ("region-oversized.hdr", margin_pixels),
+                        ("region-projection.hdr", margin_pixels + math.ceil(1200 / pixel))]:
+        f = open("data/" + name, "w")
+        f.write("SIMPLE  = T\n")
+        f.write("BITPIX  = -64\n")
+        f.write("NAXIS   = 2\n")
+        f.write("NAXIS1  = %d\n" %(naxis + 2 * extra))
+        f.write("NAXIS2  = %d\n" %(naxis + 2 * extra))
+        f.write("CTYPE1  = 'RA---TAN'\n")
+        f.write("CTYPE2  = 'DEC--TAN'\n")
+        f.write("CRVAL1  = %.6f\n" %(crval1))
+        f.write("CRVAL2  = %.6f\n" %(crval2))
+        f.write("CRPIX1  = %.6f\n" %(crpix + extra))
+        f.write("CRPIX2  = %.6f\n" %(crpix + extra))
+        f.write("CDELT1  = %.9f\n" %(-cdelt))
+        f.write("CDELT2  = %.9f\n" %(cdelt))
+        f.write("CROTA2  = %.6f\n" %(0.0))
+        f.write("EQUINOX = %d\n" %(2000))
+        f.write("END\n")
+        f.close()
 
-    common_files["region.hdr"] = File("region.hdr")
-    replica_catalog["region.hdr"] = {"url": "file://" + os.getcwd() + "/data/region.hdr", "site_label": "local"}
-
-    # we also need an oversized region which will be used in the first part of the 
-    # workflow to get the background correction correct
-    f = open("data/region-oversized.hdr", "w")
-    f.write("SIMPLE  = T\n")
-    f.write("BITPIX  = -64\n")
-    f.write("NAXIS   = 2\n")
-    f.write("NAXIS1  = %d\n" %(naxis + 2 * margin_pixels))
-    f.write("NAXIS2  = %d\n" %(naxis + 2 * margin_pixels))
-    f.write("CTYPE1  = 'RA---TAN'\n")
-    f.write("CTYPE2  = 'DEC--TAN'\n")
-    f.write("CRVAL1  = %.6f\n" %(crval1))
-    f.write("CRVAL2  = %.6f\n" %(crval2))
-    f.write("CRPIX1  = %.6f\n" %(crpix + margin_pixels))
-    f.write("CRPIX2  = %.6f\n" %(crpix + margin_pixels))
-    f.write("CDELT1  = %.9f\n" %(-cdelt))
-    f.write("CDELT2  = %.9f\n" %(cdelt))
-    f.write("CROTA2  = %.6f\n" %(0.0))
-    f.write("EQUINOX = %d\n" %(2000))
-    f.write("END\n")
-    f.close()
-
-    common_files["region-oversized.hdr"] = File("region-oversized.hdr")
-    replica_catalog["region-oversized.hdr"] = \
-            {"url": "file://" + os.getcwd() + "/data/region-oversized.hdr", "site_label": "local"}
+        common_files[name] = File(name)
+        replica_catalog[name] = {"url": "file://" + os.getcwd() + "/data/" + name, "site_label": "local"}
 
 
 def add_band(dax, band_id, center, degrees, survey, band, color):
@@ -242,11 +226,11 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
         in_fits = File(base_name + ".fits")
         projected_fits = File("p" + base_name + ".fits")
         area_fits = File("p" + base_name + "_area.fits")
-        j.uses(common_files["region-oversized.hdr"], link=Link.INPUT)
+        j.uses(common_files["region-projection.hdr"], link=Link.INPUT)
         j.uses(in_fits, link=Link.INPUT)
         j.uses(projected_fits, link=Link.OUTPUT, transfer=False)
         j.uses(area_fits, link=Link.OUTPUT, transfer=False)
-        j.addArguments("-X", in_fits, projected_fits, common_files["region-oversized.hdr"])
+        j.addArguments(in_fits, projected_fits, common_files["region-projection.hdr"])
         dax.addJob(j)
 
     fit_txts = []
@@ -399,14 +383,13 @@ def main():
 
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("--work-dir", action = "store", dest = "work_dir",
-                        help = "Work directory to chdir to")
     parser.add_argument("--center", action = "store", dest = "center",
                         help = "Center of the output as right ascension and declination in degrees, for example \"56.5 23.75\"")
     parser.add_argument("--degrees", action = "store", dest = "degrees",
                         help = "Length of the side of the output in degrees")
     parser.add_argument("--pixel", action = "store", dest = "pixel", type = positive_number, default = 1.0,
-                        help = "Pixel size of the output in arcsec (default: %(default)s)")
+                        help = "Pixel size of the output in arcsec (default: %(default)s). Above 1, the background "
+                               "matching is not reliable; see the README.")
     parser.add_argument("--band", action = "append", dest = "bands",
                         help = "Band definition as survey:band:color. The survey is 2mass, with the bands j, h and k, "
                                "or dss, for example with the band DSS2B. Example: dss:DSS2B:red")
@@ -414,8 +397,11 @@ def main():
                         help = "Transformation catalog: regular or container")
     args = parser.parse_args()
 
-    if args.work_dir:
-        os.chdir(args.work_dir)
+    if float(args.degrees) / (args.pixel * arcsec) < 0.5:
+        parser.error("a mosaic of %s degrees would have no pixels of %s arcsec" %(args.degrees, args.pixel))
+    bands = [tuple(band_def.lower().split(":")[:2]) for band_def in args.bands]
+    if len(set(bands)) < len(bands):
+        parser.error("argument --band: the same band is given twice")
 
     if args.tc_target is None:
         args.tc_target = "regular"
