@@ -90,7 +90,7 @@ sudo ./scripts/download_fits_files.sh data/rc.txt
 
 (sudo may be necessary due to root/root ownership of the `data` subfolder)
 
-The script saves the images in the current directory. It goes through the whole list even when some downloads fail. A download fails when the server answers with an error, with something that is not a FITS file, such as an HTML page, or with an incomplete gzip file. The script prints the names of all failed files at the end and exits with a non-zero code. It saves nothing from a failed download, and never deletes a file that is already there under the image's name.
+The script saves the images in the current directory. It goes through the whole list even when some downloads fail. A download fails when the server answers with an error or with something that is not a complete FITS file, such as an HTML page or a file that was cut short. The script checks that the file starts as FITS, that a gzip file is intact, and that the unpacked size is a whole number of FITS blocks (2880 bytes). The script prints the names of all failed files at the end and exits with a non-zero code. It saves nothing from a failed download, and never deletes a file that is already there under the image's name.
 
 You can run the script again: it keeps the valid files and downloads those that are missing or invalid. An invalid file stays in place, and is reported on every run, until a valid download replaces it.
 

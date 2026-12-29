@@ -9,6 +9,7 @@ import os
 import pathlib
 import random
 import shutil
+import signal
 import subprocess
 import tempfile
 import threading
@@ -28,6 +29,10 @@ def fits(seed):
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         self.server.requests.append(self.path)
+        if self.path == "/slow.fits":
+            self.server.slow_request.set()
+            self.server.stopped.wait(30)
+            return
         status, body = self.server.answers.get(self.path, (404, HTML))
         self.send_response(status)
         self.send_header("Content-Length", str(len(body)))
@@ -43,11 +48,14 @@ class DownloadFitsFilesTest(unittest.TestCase):
         self.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.server.answers = {}
         self.server.requests = []
+        self.server.slow_request = threading.Event()
+        self.server.stopped = threading.Event()
         thread = threading.Thread(target=self.server.serve_forever)
         thread.start()
         self.addCleanup(self.server.server_close)
         self.addCleanup(thread.join)
         self.addCleanup(self.server.shutdown)
+        self.addCleanup(self.server.stopped.set)
 
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -118,6 +126,9 @@ class DownloadFitsFilesTest(unittest.TestCase):
             "missing": (404, HTML),
             "html": (200, HTML),
             "truncated": (200, gzip.compress(fits(1))[:-1]),
+            "cut plain image": (200, fits(1)[:-1]),
+            "cut image in an intact gzip file": (200, gzip.compress(fits(1)[:5000])),
+            "start of a header": (200, b"SIMPLE  ="),
         }
         for kind, answer in answers.items():
             with self.subTest(kind):
@@ -135,6 +146,7 @@ class DownloadFitsFilesTest(unittest.TestCase):
             "empty.fits": b"",
             "html.fits": HTML,
             "truncated.fits": kept_packed[:-1],
+            "cut.fits": kept_plain[:5000],
         }
         for name, body in old.items():
             (self.folder / name).write_bytes(body)
@@ -146,10 +158,10 @@ class DownloadFitsFilesTest(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.server.requests,
-                         ["/empty.fits", "/html.fits", "/truncated.fits", "/missing.fits"])
+                         ["/empty.fits", "/html.fits", "/truncated.fits", "/cut.fits", "/missing.fits"])
         self.assertEqual(self.content("plain.fits"), kept_plain)
         self.assertEqual(self.content("packed.fits"), kept_packed)
-        for name in ["empty.fits", "html.fits", "truncated.fits", "missing.fits"]:
+        for name in ["empty.fits", "html.fits", "truncated.fits", "cut.fits", "missing.fits"]:
             self.assertEqual(self.content(name), new, name)
 
     def test_keeps_an_existing_file_when_its_download_fails(self):
@@ -167,7 +179,7 @@ class DownloadFitsFilesTest(unittest.TestCase):
     def test_keeps_a_valid_file_that_cannot_be_checked(self):
         tools = tempfile.TemporaryDirectory()
         self.addCleanup(tools.cleanup)
-        for tool in ["bash", "cat", "grep", "head", "mv", "rm", "wget"]:
+        for tool in ["awk", "bash", "grep", "head", "mktemp", "mv", "rm", "wc", "wget"]:
             os.symlink(shutil.which(tool), os.path.join(tools.name, tool))
         valid = gzip.compress(fits(1))
         (self.folder / "a.fits").write_bytes(valid)
@@ -178,6 +190,45 @@ class DownloadFitsFilesTest(unittest.TestCase):
         self.assert_failed(result, "a.fits")
         self.assertEqual(self.files(), ["a.fits", "rc.txt"])
         self.assertEqual(self.content("a.fits"), valid)
+
+    def test_accepts_valid_files_under_an_inherited_pipefail(self):
+        self.server.answers = {"/a.fits": (200, fits(1)), "/b.fits": (200, gzip.compress(fits(2)))}
+        (self.folder / "rc.txt").write_text(self.image("a.fits") + self.image("b.fits"))
+
+        result = self.run_script(SHELLOPTS="pipefail")
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.files(), ["a.fits", "b.fits", "rc.txt"])
+
+    def test_does_not_write_to_an_existing_part_file(self):
+        valid = fits(1)
+        (self.folder / "a.fits").write_bytes(valid)
+        (self.folder / "b.fits.part").symlink_to("a.fits")
+        (self.folder / "rc.txt").write_text(self.image("b.fits"))
+
+        self.assert_failed(self.run_script(), "b.fits")
+
+        self.assertEqual(self.files(), ["a.fits", "b.fits.part", "rc.txt"])
+        self.assertEqual(self.content("a.fits"), valid)
+
+    def test_ctrl_c_stops_the_script_and_the_one_that_calls_it(self):
+        (self.folder / "rc.txt").write_text(self.image("slow.fits"))
+        # a test run in the background ignores the signal, and so would the script
+        old = signal.signal(signal.SIGINT, signal.default_int_handler)
+        self.addCleanup(signal.signal, signal.SIGINT, old)
+        caller = subprocess.Popen(
+            ["bash", "-c", 'bash "$1"; echo went on', "caller", str(SCRIPT)],
+            cwd=self.folder, stdin=subprocess.DEVNULL, start_new_session=True,
+            env={**os.environ, "no_proxy": "127.0.0.1"},
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        self.assertTrue(self.server.slow_request.wait(30))
+
+        os.killpg(caller.pid, signal.SIGINT)
+        output = caller.communicate(timeout=30)[0]
+
+        self.assertEqual(caller.returncode, -signal.SIGINT, output)
+        self.assertNotIn("went on", output)
+        self.assertEqual(self.files(), ["rc.txt"])
 
     def test_skips_the_generator_s_own_files(self):
         self.server.answers = {"/a.fits": (200, fits(1))}

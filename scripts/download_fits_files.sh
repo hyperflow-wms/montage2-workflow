@@ -1,8 +1,13 @@
 #!/bin/bash
 # TODO: using mArchiveExec to download files returns 400 Bad Request, so wget is used
 
-# Without this, bash can go on with the list after Ctrl-C
-trap 'exit 130' INT
+# is_fits needs the status of the last command in its pipelines
+set +o pipefail
+
+# Without this, bash can go on with the list after Ctrl-C. The script ends by
+# the signal itself, so that a script that calls this one stops too.
+part=
+trap '[ -z "$part" ] || rm -f "$part"; trap - INT; kill -INT $$' INT
 
 default="rc.txt"
 file=${1:-rc.txt}
@@ -13,10 +18,13 @@ if [ ! -r "$file" ] || [ -d "$file" ] ; then
 	exit 1
 fi
 
-# Succeeds if the file is FITS, either plain or in an intact gzip file: with
-# -f, gzip copies data that is not in gzip format unchanged.
+# Succeeds if the file starts as FITS and consists of whole FITS blocks of 2880
+# bytes, either plain or in an intact gzip file: with -f, gzip copies data that
+# is not in gzip format unchanged.
 is_fits() {
-	gzip -cdf < "$1" > /dev/null && gzip -cdf < "$1" | head -c 9 | grep -q '^SIMPLE  ='
+	gzip -cdf < "$1" > /dev/null &&
+	gzip -cdf < "$1" | head -c 9 | grep -q '^SIMPLE  =' &&
+	gzip -cdf < "$1" | wc -c | awk '{ exit $1 % 2880 != 0 }'
 }
 
 failed=()
@@ -31,8 +39,10 @@ while read -r name url _ || [ -n "$name" ] ; do
 		continue
 	fi
 	echo "Downloading $name ..."
-	if ! { wget -O "$name.part" "$url" && is_fits "$name.part" && mv "$name.part" "$name"; } ; then
-		rm -f "$name.part"
+	# mktemp only picks an unused name: a file that it makes is private to the user
+	part=$(mktemp -u "$name.part.XXXXXX")
+	if ! { wget -O "$part" "$url" && is_fits "$part" && mv "$part" "$name"; } ; then
+		[ -z "$part" ] || rm -f "$part"
 		failed+=("$name")
 	fi
 done < "$file"
