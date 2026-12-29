@@ -490,6 +490,19 @@ diff -ru Montage/MontageLib/WWT/Makefile.LINUX Montage6.0-patched/MontageLib/WWT
  LIBS   =	-L../../lib -lsvc -lnsl -lm
  
  .c.o:
+diff -ru Montage/grid/Pegasus/mDiffFit.c Montage6.0-patched/grid/Pegasus/mDiffFit.c
+--- Montage/grid/Pegasus/mDiffFit.c	2018-03-24 16:36:55.000000000 +0100
++++ Montage6.0-patched/grid/Pegasus/mDiffFit.c	2026-12-29 12:50:15.238179399 +0100
+@@ -245,6 +245,9 @@
+       fprintf(fstatus, "[struct stat=\"%s\", msg=\"%s\"]\n", status, msg);
+       fflush(stdout);
+ 
++      /* an overlap one pixel wide or high cannot be fitted; mConcatFit skips it */
++      if (strcmp(msg, "Too few pixels to fit") == 0) exit(0);
++
+       exit(1);
+    }
+ 
 diff -ru Montage/lib/src/coord/Makefile Montage6.0-patched/lib/src/coord/Makefile
 --- Montage/lib/src/coord/Makefile	2018-03-24 16:36:55.000000000 +0100
 +++ Montage6.0-patched/lib/src/coord/Makefile	2025-10-27 10:05:04.735563056 +0100
