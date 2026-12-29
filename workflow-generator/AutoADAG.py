@@ -20,11 +20,11 @@ import logging
 
 try:
     from Pegasus.DAX3 import ADAG, Job, File, Executable, PFN, Link, When, DuplicateError
-except ImportError, e:
+except ImportError as e:
     logging.error('Include Pegasus Python libraries in your PYTHONPATH')
 
 
-class AutoADAG(object, ADAG):
+class AutoADAG(ADAG):
     """
     Automatically determine the dependencies between jobs based on the file usages.
     All jobs consuming a file F depend on the singular job that produces that file.
@@ -49,7 +49,7 @@ class AutoADAG(object, ADAG):
         # Automatically determine dependencies
 
         # Traverse each job
-        for job_id, job in self.jobs.iteritems():
+        for job_id, job in self.jobs.items():
             file_used = job.used
 
             # If job produces to stdout, identify it as an output file
@@ -75,7 +75,7 @@ class AutoADAG(object, ADAG):
                 else:
                     mapping[file.name][1].add(job)
 
-        for file_name, io in mapping.iteritems():
+        for file_name, io in mapping.items():
 
             # Go through the mapping and for each file add dependencies between the
             # job producing a file and the jobs consuming the file

@@ -1,0 +1,76 @@
+# Builds the workflow generator image, runs the repository's tests in it, and
+# publishes it when the change lands on master. The Makefile tags the image
+# latest and with the output of "git describe --tags --always".
+
+name: montage2-generator
+
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - 'workflow-generator/**'
+      - '.github/workflows/montage2-generator.yml'
+  pull_request:
+    branches: [ master ]
+    paths:
+      - 'workflow-generator/**'
+      - 'tests/**'
+      - '.github/workflows/montage2-generator.yml'
+  workflow_dispatch:
+    inputs:
+      push:
+        description: 'Push the built image to Docker Hub'
+        type: boolean
+        default: false
+
+jobs:
+  montage2-generator:
+    runs-on: ubuntu-22.04
+    defaults:
+      run:
+        working-directory: workflow-generator
+    env:
+      DO_PUSH: ${{ github.event_name == 'push' || inputs.push }}
+      HAVE_DOCKERHUB: ${{ secrets.DOCKERHUB_USERNAME != '' }}
+    steps:
+      # The image tag comes from "git describe", which needs the history and tags.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Log in before building: pulling montage-base counts against the
+      # anonymous Docker Hub rate limit, which shared runners routinely exhaust.
+      - name: Login to Docker Hub
+        if: env.HAVE_DOCKERHUB == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build
+        run: make image
+
+      - name: Check the tools
+        run: |
+          docker run --rm hyperflowwms/montage2-generator sh -c '
+            for tool in mProject mDAGTbls mOverlaps hflow-convert-dax python3; do
+              command -v "$tool" || { echo "MISSING $tool"; exit 1; }
+            done
+            python3 -c "import astropy"'
+
+      # The image has all that the tests need, so a skipped test is an error.
+      # Without it, the end-to-end test could drop out unnoticed. "shell: bash"
+      # sets pipefail, so that failing tests fail the step.
+      - name: Test
+        shell: bash
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" -w /repo hyperflowwms/montage2-generator \
+            python3 -m unittest discover -v -s tests 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          if grep "skipped=" "$RUNNER_TEMP/tests.log"; then
+            echo "The image lacks something that the skipped tests need."
+            exit 1
+          fi
+
+      - name: Push
+        if: env.DO_PUSH == 'true' && env.HAVE_DOCKERHUB == 'true'
+        run: make push

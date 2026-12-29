@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 """
 Pegasus DAX generator for the Montage toolkit. The generated
@@ -33,6 +33,13 @@ os.sys.path.insert(0, os.getcwd())
 from astropy.io import ascii
 from AutoADAG import *
 from Pegasus.DAX3 import *
+from image_tables import ImageError, drop_slivers, image_list, used_images
+
+# 1 arcsec in degrees
+arcsec = 0.000277778
+
+# the oversized region is this much larger than the output on each side, in arcsec
+margin = 1500
 
 common_files = {}
 replica_catalog = {}
@@ -103,7 +110,7 @@ def build_transformation_catalog(tc_target, dax):
         dax.addTransformation(t)
 
 
-def generate_region_hdr(dax, center, degrees):
+def generate_region_hdr(dax, center, degrees, pixel):
 
     global common_files
 
@@ -111,9 +118,10 @@ def generate_region_hdr(dax, center, degrees):
     crval1 = float(crval1)
     crval2 = float(crval2)
 
-    cdelt = 0.000277778
+    cdelt = pixel * arcsec
     naxis = int((float(degrees) / cdelt) + 0.5)
     crpix = (naxis + 1) / 2.0
+    margin_pixels = int(margin / pixel + 0.5)
 
     f = open("data/region.hdr", "w")
     f.write("SIMPLE  = T\n")
@@ -143,14 +151,14 @@ def generate_region_hdr(dax, center, degrees):
     f.write("SIMPLE  = T\n")
     f.write("BITPIX  = -64\n")
     f.write("NAXIS   = 2\n")
-    f.write("NAXIS1  = %d\n" %(naxis + 3000))
-    f.write("NAXIS2  = %d\n" %(naxis + 3000))
+    f.write("NAXIS1  = %d\n" %(naxis + 2 * margin_pixels))
+    f.write("NAXIS2  = %d\n" %(naxis + 2 * margin_pixels))
     f.write("CTYPE1  = 'RA---TAN'\n")
     f.write("CTYPE2  = 'DEC--TAN'\n")
     f.write("CRVAL1  = %.6f\n" %(crval1))
     f.write("CRVAL2  = %.6f\n" %(crval2))
-    f.write("CRPIX1  = %.6f\n" %(crpix + 1500))
-    f.write("CRPIX2  = %.6f\n" %(crpix + 1500))
+    f.write("CRPIX1  = %.6f\n" %(crpix + margin_pixels))
+    f.write("CRPIX2  = %.6f\n" %(crpix + margin_pixels))
     f.write("CDELT1  = %.9f\n" %(-cdelt))
     f.write("CDELT2  = %.9f\n" %(cdelt))
     f.write("CROTA2  = %.6f\n" %(0.0))
@@ -171,14 +179,14 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
 
     print("\nAdding band %s (%s %s -> %s)" %(band_id, survey, band, color))
 
-    # data find - go a little bit outside the box - see mExec implentation
-    degrees_datafind = str(float(degrees) * 1.42)
-    cmd = "mArchiveList %s %s \"%s\" %s %s data/%s-images.tbl" \
-          %(survey, band, center, degrees_datafind, degrees_datafind, band_id)
-    print "Running sub command: " + cmd
-    if subprocess.call(cmd, shell=True) != 0:
-        print "Command failed!"
-        sys.exit(1)
+    # data find - the images of the oversized region. DSS images are listed on a
+    # grid that starts 0.25 degrees inside the requested area. For this size, they
+    # always cover the output, but not the whole margin around it.
+    degrees_datafind = float(degrees) + 2 * margin * arcsec
+    print("Getting the list of images")
+    images = image_list(survey, band, center, degrees_datafind)
+    with open("data/%s-images.tbl" %(band_id), "w") as f:
+        f.write(str(images))
     replica_catalog["%s-images.tbl" %(band_id)] = \
             {"url": "file://" + os.getcwd() + "/data/%s-images.tbl" %(band_id), \
              "site_label": "local"}
@@ -195,17 +203,19 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
             {"url": "file://" + os.getcwd() + "/data/" + corrected_tbl.name, "site_label": "local"}
     cmd = "cd data && mDAGTbls %s-images.tbl region-oversized.hdr %s %s %s" \
           %(band_id, raw_tbl.name, projected_tbl.name, corrected_tbl.name)
-    print "Running sub command: " + cmd
+    print("Running sub command: " + cmd)
     if subprocess.call(cmd, shell=True) != 0:
-        print "Command failed!"
+        print("Command failed!")
         sys.exit(1)
-    
+
+    drop_slivers("data/" + raw_tbl.name, "data/" + projected_tbl.name, "data/" + corrected_tbl.name)
+
     # diff table
     cmd = "cd data && mOverlaps %s-raw.tbl %s-diffs.tbl" \
           %(band_id, band_id)
-    print "Running sub command: " + cmd
+    print("Running sub command: " + cmd)
     if subprocess.call(cmd, shell=True) != 0:
-        print "Command failed!"
+        print("Command failed!")
         sys.exit(1)
 
     # statfile table
@@ -213,22 +223,19 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     # make sure we have a wide enough column
     t['stat'] = "                                                                  "
     for row in t:
-        base_name = re.sub("(diff\.|\.fits.*)", "", row['diff'])
+        base_name = re.sub(r"(diff\.|\.fits.*)", "", row['diff'])
         row['stat'] = "%s-fit.%s.txt" %(band_id, base_name)
     ascii.write(t, "data/%s-stat.tbl" %(band_id), format='ipac')
     replica_catalog["%s-stat.tbl" %(band_id)] = \
             {"url": "file://" + os.getcwd() + "/data/%s-stat.tbl" %(band_id), \
              "site_label": "local"}
 
-    # for all the input images in this band, and them to the rc, and
-    # add reproject tasks
-    data = ascii.read("data/%s-images.tbl" %(band_id))  
-    for row in data:
-        
-        base_name = re.sub("\.fits.*", "", row['file'])
+    # for all the input images that the workflow uses in this band, add them
+    # to the rc, and add reproject tasks
+    for base_name, url in used_images("data/%s-images.tbl" %(band_id), "data/" + raw_tbl.name):
 
         # add an entry to the replica catalog
-        replica_catalog[base_name + ".fits"] = {"url": row['URL'], "site_label": "ipac"}
+        replica_catalog[base_name + ".fits"] = {"url": url, "site_label": "ipac"}
 
         # projection job
         j = Job(name="mProject")
@@ -246,14 +253,14 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     data = ascii.read("data/%s-diffs.tbl" %(band_id))
     for row in data:
         
-        base_name = re.sub("(diff\.|\.fits.*)", "", row['diff'])
+        base_name = re.sub(r"(diff\.|\.fits.*)", "", row['diff'])
 
         # mDiffFit job
         j = Job(name="mDiffFit")
         plus = File("p" + row['plus'])
-        plus_area = File(re.sub("\.fits", "_area.fits", plus.name))
+        plus_area = File(re.sub(r"\.fits", "_area.fits", plus.name))
         minus = File("p" + row['minus'])
-        minus_area = File(re.sub("\.fits", "_area.fits", minus.name))
+        minus_area = File(re.sub(r"\.fits", "_area.fits", minus.name))
         fit_txt = File("%s-fit.%s.txt" %(band_id, base_name))
         diff_fits = File("%s-diff.%s.fits" %(band_id, base_name))
         j.uses(plus, link=Link.INPUT)
@@ -280,12 +287,12 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     j.addArguments(".")
     dax.addJob(j)
 
-    # mBgModel
+    # mBgModel - it drops the overlaps that are small compared to the images, so it needs
+    # their sizes in pixels of the output
     j = Job(name="mBgModel")
     j.addArguments("-i", "100000")
-    images_tbl = File("%s-images.tbl" %(band_id))
-    j.uses(images_tbl, link=Link.INPUT)
-    j.addArguments(images_tbl)
+    j.uses(projected_tbl, link=Link.INPUT)
+    j.addArguments(projected_tbl)
     j.uses(fits_tbl, link=Link.INPUT)
     j.addArguments(fits_tbl)
     corrections_tbl = File("%s-corrections.tbl" %(band_id))
@@ -296,7 +303,7 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     # mBackground
     data = ascii.read("data/%s-raw.tbl" %(band_id))  
     for row in data:
-        base_name = re.sub("(diff\.|\.fits.*)", "", row['file'])
+        base_name = re.sub(r"(diff\.|\.fits.*)", "", row['file'])
 
         # mBackground job
         j = Job(name="mBackground")
@@ -322,7 +329,7 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     j.addArguments("-t", corrected_tbl, ".", updated_corrected_tbl)
     data = ascii.read("data/%s-corrected.tbl" %(band_id))  
     for row in data:
-        base_name = re.sub("(diff\.|\.fits.*)", "", row['file'])
+        base_name = re.sub(r"(diff\.|\.fits.*)", "", row['file'])
         projected_fits = File(base_name + ".fits")
         j.uses(projected_fits, link=Link.INPUT)
     dax.addJob(j)
@@ -338,7 +345,7 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     j.addArguments("-e", updated_corrected_tbl, common_files["region.hdr"], mosaic_fits)
     data = ascii.read("data/%s-corrected.tbl" %(band_id))  
     for row in data:
-        base_name = re.sub("(diff\.|\.fits.*)", "", row['file'])
+        base_name = re.sub(r"(diff\.|\.fits.*)", "", row['file'])
         corrected_fits = File(base_name + ".fits")
         corrected_area = File(base_name + "_area.fits")
         j.uses(corrected_fits, link=Link.INPUT)
@@ -381,6 +388,13 @@ def color_jpg(dax, red_id, green_id, blue_id):
     dax.addJob(j)
 
 
+def positive_number(text):
+    number = float(text)
+    if not 0 < number < float("inf"):
+        raise ValueError
+    return number
+
+
 def main():
 
     parser = argparse.ArgumentParser()
@@ -388,11 +402,14 @@ def main():
     parser.add_argument("--work-dir", action = "store", dest = "work_dir",
                         help = "Work directory to chdir to")
     parser.add_argument("--center", action = "store", dest = "center",
-                        help = "Center of the output, for example M17 or 56.5 23.75")
+                        help = "Center of the output as right ascension and declination in degrees, for example \"56.5 23.75\"")
     parser.add_argument("--degrees", action = "store", dest = "degrees",
-                        help = "Number of degrees of side of the output")
+                        help = "Length of the side of the output in degrees")
+    parser.add_argument("--pixel", action = "store", dest = "pixel", type = positive_number, default = 1.0,
+                        help = "Pixel size of the output in arcsec (default: %(default)s)")
     parser.add_argument("--band", action = "append", dest = "bands",
-                        help = "Band definition. Example: dss:DSS2B:red")
+                        help = "Band definition as survey:band:color. The survey is 2mass, with the bands j, h and k, "
+                               "or dss, for example with the band DSS2B. Example: dss:DSS2B:red")
     parser.add_argument("--tc-target", action = "store", dest = "tc_target",
                         help = "Transformation catalog: regular or container")
     args = parser.parse_args()
@@ -422,14 +439,18 @@ def main():
     build_transformation_catalog(args.tc_target, dax)
 
     # region.hdr is the template for the ouput area
-    generate_region_hdr(dax, args.center, args.degrees)
+    generate_region_hdr(dax, args.center, args.degrees, args.pixel)
 
     band_id = 0
     color_band = {}
     for band_def in args.bands:
         band_id += 1
         (survey, band, color) = band_def.split(":")
-        add_band(dax, band_id, args.center, args.degrees, survey, band, color)
+        try:
+            add_band(dax, band_id, args.center, args.degrees, survey, band, color)
+        except ImageError as error:
+            print("No images for band %s: %s" %(band_def, error))
+            sys.exit(1)
         color_band[color] = band_id
 
     # if we have 3 bands in red, blue, green, try to create a color jpeg
@@ -438,7 +459,7 @@ def main():
 
     # write out the replica catalog
     fd = open("data/rc.txt", "w")
-    for lfn, data in replica_catalog.iteritems():
+    for lfn, data in replica_catalog.items():
         fd.write("%s \"%s\"  pool=\"%s\"\n" %(lfn, data['url'], data['site_label']))
     fd.close()
 

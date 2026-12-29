@@ -154,7 +154,7 @@ import warnings
 
 if sys.version_info >= (3, 0):
     # compatibility with Python 3
-    from past.builtins import basestring
+    basestring = str
 
 try:
     from StringIO import StringIO
@@ -586,7 +586,7 @@ class File(CatalogType):
 
     def toStdioXML(self, tag):
         """Returns an XML representation of this file as a stdin/out/err tag"""
-        if tag is 'stdin':
+        if tag == 'stdin':
             link = "input"  # stdin is always input
         elif tag in ['stdout', 'stderr']:
             link = "output"  # stdout/stderr are always output
@@ -1533,7 +1533,7 @@ class Dependency:
         return "<Dependency %s -> %s>" % (self.parent, self.child)
 
     def __str__(self):
-        return unicode(self).encode("utf-8")
+        return self.__unicode__()
 
     def __hash__(self):
         return hash((self.parent, self.child))
