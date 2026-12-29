@@ -71,12 +71,10 @@ make help              # Show all available targets
 ## Generate Example Workflows
 
 Two scripts are provided to generate example workflows:
-- `scripts/genwf-2mass.sh` (9805 tasks)
-- `scripts/genwf-dss.sh` (6448 tasks)
+- `scripts/genwf-2mass.sh` (4456 tasks)
+- `scripts/genwf-dss.sh` (382 tasks)
 
-The scripts invoke Docker images and create:
-- HyperFlow workflow graph (`workflow.json`) in the current directory
-- `data` subdirectory with workflow data (only index files, no `fits` image files)
+The scripts invoke Docker images and create the subdirectory `data` in the current directory. It holds the HyperFlow workflow graph (`workflow.json`) and the workflow's index files, but no `fits` image files.
 
 You can also directly use the `hyperflowwms/montage2-generator` image to generate other workflows, see the scripts for command examples. For example, to generate smaller workflows, use a smaller value of the `--degrees` parameter.
 
@@ -85,7 +83,7 @@ You can also directly use the `hyperflowwms/montage2-generator` image to generat
 The bulk of workflow input data are images in the `fits` format which can be downloaded after the workflow has been generated:
 
 ```bash
-sudo ./scripts/download_fits_files.sh data/rc.txt
+(cd data && sudo ../scripts/download_fits_files.sh rc.txt)
 ```
 
 (sudo may be necessary due to root/root ownership of the `data` subfolder)
