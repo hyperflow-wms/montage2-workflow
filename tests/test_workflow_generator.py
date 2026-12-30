@@ -11,6 +11,7 @@ import contextlib
 import http.server
 import importlib.util
 import io
+import itertools
 import json
 import os
 import pathlib
@@ -338,6 +339,18 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(arguments[-1], "region-oversized.hdr")
             self.assertEqual([name for name in inputs if name.endswith(".hdr")], ["region-oversized.hdr"])
 
+    def test_mDiffFit_leaves_out_the_area_weights(self):
+        expected = [
+            ["-d", "-n", "-s", f"1-fit.{first:06}.{second:06}.txt", "p" + plus, "p" + minus,
+             f"1-diff.{first:06}.{second:06}.fits", "region-oversized.hdr"]
+            for (first, plus), (second, minus) in itertools.combinations(enumerate(USED), 2)]
+        for options in (), ("--pixel", "6"):
+            with self.subTest(options):
+                self.assertEqual(self.generate(*options)[0], 0)
+                tasks = self.tasks("mDiffFit")
+                shutil.rmtree("data")
+                self.assertEqual([arguments for arguments, _ in tasks], expected)
+
     def test_uses_and_numbers_the_images_left_without_the_sliver(self):
         self.assertEqual(self.generate()[0], 0)
 
@@ -504,6 +517,8 @@ class EndToEndTest(unittest.TestCase):
         self.assertEqual(collections.Counter(task["name"] for task in tasks), {
             "mProject": 12, "mDiffFit": 18, "mBackground": 12, "mConcatFit": 3, "mBgModel": 3,
             "mImgtbl": 3, "mAdd": 3, "mViewer": 4})
+        fits = [task["config"]["executor"]["args"] for task in tasks if task["name"] == "mDiffFit"]
+        self.assertEqual([arguments[:3] for arguments in fits], [["-d", "-n", "-s"]] * 18)
         models = [task for task in tasks if task["name"] == "mBgModel"]
         for band, model in enumerate(models, 1):
             tables = [f"{band}-projected.tbl", f"{band}-fits.tbl"]

@@ -102,6 +102,8 @@ Specify which worker image to use based on your requirements:
 - Montage 5.0: `hyperflowwms/montage-worker:5.0-latest`
 - Montage 6.0: `hyperflowwms/montage-worker:6.0-latest`
 
+Workflows made with the generator of this repository need the Montage 6.0 worker. With the Montage 5.0 worker, `mDiffFit` exits 1 when two images overlap in too few pixels, which can stop the workflow.
+
 ### Running on a Single Machine
 
 Smaller workflows can be run on a single machine as follows (in directory with `workflow.json`):
