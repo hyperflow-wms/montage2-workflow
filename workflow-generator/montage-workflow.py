@@ -390,8 +390,8 @@ def main():
     parser.add_argument("--degrees", action = "store", dest = "degrees",
                         help = "Length of the side of the output in degrees")
     parser.add_argument("--pixel", action = "store", dest = "pixel", type = positive_number, default = 1.0,
-                        help = "Pixel size of the output in arcsec (default: %(default)s). The README names "
-                               "the sizes that were tested.")
+                        help = "Pixel size of the output in arcsec (default: %(default)s). Sizes above 6 are not "
+                               "tested: the mosaic can show steps in brightness although no task fails.")
     parser.add_argument("--band", action = "append", dest = "bands",
                         help = "Band definition as survey:band:color. The survey is 2mass, with the bands j, h and k, "
                                "or dss, for example with the band DSS2B. Example: dss:DSS2B:red")
