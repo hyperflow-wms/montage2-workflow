@@ -259,12 +259,15 @@ ASTROPY = types.SimpleNamespace(ascii=types.SimpleNamespace(
 
 
 def montage_tool(command, shell):
-    """Write in data/ what mDAGTbls and mOverlaps write there for IRSA_LIST."""
+    """Write in data/ what mDAGTbls and mOverlaps write there for IRSA_LIST and the bands j, h and k, in this order."""
+    number = command.split()[4][0]  # the first argument is a table of the band, such as 1-images.tbl
+    band = "jhk"[int(number) - 1]
     if "mDAGTbls" in command:
         for table, letter in ("raw", ""), ("projected", "p"), ("corrected", "c"):
-            pathlib.Path(f"data/1-{table}.tbl").write_text(RAW_TABLE.replace(" 2mass", f" {letter}2mass"))
+            pathlib.Path(f"data/{number}-{table}.tbl").write_text(
+                RAW_TABLE.replace(" 2mass", f" {letter}2mass").replace("s-j", "s-" + band))
     else:
-        pathlib.Path("data/1-diffs.tbl").write_text(DIFFS_TABLE)
+        pathlib.Path(f"data/{number}-diffs.tbl").write_text(DIFFS_TABLE.replace("s-j", "s-" + band))
     return 0
 
 
@@ -350,6 +353,13 @@ class GeneratorTest(unittest.TestCase):
                 tasks = self.tasks("mDiffFit")
                 shutil.rmtree("data")
                 self.assertEqual([arguments for arguments, _ in tasks], expected)
+
+    def test_mViewer_makes_jpeg_pictures(self):
+        self.assertEqual(self.generate("--band", "2mass:h:green", "--band", "2mass:k:blue")[0], 0)
+
+        self.assertEqual([arguments[-2:] for arguments, _ in self.tasks("mViewer")], [
+            ["-jpeg", "1-mosaic.jpg"], ["-jpeg", "2-mosaic.jpg"], ["-jpeg", "3-mosaic.jpg"],
+            ["-jpeg", "mosaic-color.jpg"]])
 
     def test_uses_and_numbers_the_images_left_without_the_sliver(self):
         self.assertEqual(self.generate()[0], 0)
@@ -519,6 +529,10 @@ class EndToEndTest(unittest.TestCase):
             "mImgtbl": 3, "mAdd": 3, "mViewer": 4})
         fits = [task["config"]["executor"]["args"] for task in tasks if task["name"] == "mDiffFit"]
         self.assertEqual([arguments[:3] for arguments in fits], [["-d", "-n", "-s"]] * 18)
+        pictures = [task["config"]["executor"]["args"] for task in tasks if task["name"] == "mViewer"]
+        self.assertEqual([arguments[-2:] for arguments in pictures], [
+            ["-jpeg", "1-mosaic.jpg"], ["-jpeg", "2-mosaic.jpg"], ["-jpeg", "3-mosaic.jpg"],
+            ["-jpeg", "mosaic-color.jpg"]])
         models = [task for task in tasks if task["name"] == "mBgModel"]
         for band, model in enumerate(models, 1):
             tables = [f"{band}-projected.tbl", f"{band}-fits.tbl"]

@@ -344,7 +344,7 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
     j.uses(mosaic_fits, link=Link.INPUT)
     j.uses(mosaic_jpg, link=Link.OUTPUT, transfer=True)
     j.addArguments("-ct", "0", "-gray", mosaic_fits, "0s", "99.999%", "gaussian", \
-                   "-out", mosaic_jpg)
+                   "-jpeg", mosaic_jpg)
     dax.addJob(j)
 
 
@@ -370,7 +370,7 @@ def color_jpg(dax, red_id, green_id, blue_id):
             "-red", red_fits, "-1s", "99.999%", "gaussian-log", \
             "-green", green_fits, "-1s", "99.999%", "gaussian-log", \
             "-blue", blue_fits, "-1s", "99.999%", "gaussian-log", \
-            "-out", mosaic_jpg)
+            "-jpeg", mosaic_jpg)
     dax.addJob(j)
 
 
