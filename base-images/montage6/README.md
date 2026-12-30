@@ -34,11 +34,12 @@ has filled, with these effects in tests with a local build:
 
 - The first row of the input image is missing in the output.
 - With output pixels of more than 1 arcsec, some pixels got an area that is
-  far too large. `mDiff` drops every pixel whose area differs from the mean of
-  the overlap by more than a third, so one such area can make it drop the
-  whole overlap. `mDiffFit` then writes "All pixels are blank" and exits 0,
-  and the brightness of the two images is not matched. In a 0.5 degree mosaic
-  of the 2MASS band J at 6 arcsec, 46 of 272 overlaps were lost in this way.
+  far too large. `mDiff` drops every pixel whose combined area differs by more
+  than a third from the sum of the two images' mean areas, so one such area can
+  make it drop the whole overlap. `mDiffFit` then writes "All pixels are
+  blank" and exits 0, and the brightness of the two images is not matched. In a
+  0.5 degree mosaic of the 2MASS band J at 6 arcsec, 46 of 272 overlaps were
+  lost in this way.
 - Near a celestial pole, `mProject` can take very long: 1,074 s for one 2MASS
   image at declination 88, and 38 s with the line.
 
