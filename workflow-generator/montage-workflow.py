@@ -254,7 +254,9 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
         j.uses(common_files["region-oversized.hdr"], link=Link.INPUT)
         j.uses(fit_txt, link=Link.OUTPUT, transfer=False)
         #j.uses(diff_fits, link=Link.OUTPUT, transfer=True)
-        j.addArguments("-d", "-s", fit_txt, plus, minus, diff_fits, common_files["region-oversized.hdr"])
+        # -n: do not weight the values by the areas of their pixels. The weights give a wrong
+        # difference where an image covers a pixel only partly.
+        j.addArguments("-d", "-n", "-s", fit_txt, plus, minus, diff_fits, common_files["region-oversized.hdr"])
         dax.addJob(j)
         fit_txts.append(fit_txt)
 
@@ -388,8 +390,8 @@ def main():
     parser.add_argument("--degrees", action = "store", dest = "degrees",
                         help = "Length of the side of the output in degrees")
     parser.add_argument("--pixel", action = "store", dest = "pixel", type = positive_number, default = 1.0,
-                        help = "Pixel size of the output in arcsec (default: %(default)s). Above 1, the background "
-                               "matching is not reliable; see the README.")
+                        help = "Pixel size of the output in arcsec (default: %(default)s). The README names "
+                               "the sizes that were tested.")
     parser.add_argument("--band", action = "append", dest = "bands",
                         help = "Band definition as survey:band:color. The survey is 2mass, with the bands j, h and k, "
                                "or dss, for example with the band DSS2B. Example: dss:DSS2B:red")
