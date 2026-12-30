@@ -310,6 +310,17 @@ diff -ru Montage/MontageLib/Project/Makefile.LINUX Montage6.0-patched/MontageLib
  LIBS   =	-L../../lib -lcoord -lwcs -lcfitsio -lnsl -lm
  
  .c.o:
+diff -ru Montage/MontageLib/Project/montageProject.c Montage6.0-patched/MontageLib/Project/montageProject.c
+--- Montage/MontageLib/Project/montageProject.c	2018-10-05 20:42:33.000000000 +0200
++++ Montage6.0-patched/MontageLib/Project/montageProject.c	2026-12-29 23:43:46.594008457 +0100
+@@ -958,6 +958,7 @@
+    fpixel[3] = 1;
+ 
+    nelements = input.naxes[0];
++   haveTop = 0;
+ 
+    for (j=border; j<input.naxes[1]-border; ++j)
+    {
 diff -ru Montage/MontageLib/ProjectCube/Makefile Montage6.0-patched/MontageLib/ProjectCube/Makefile
 --- Montage/MontageLib/ProjectCube/Makefile	2018-03-24 16:36:55.000000000 +0100
 +++ Montage6.0-patched/MontageLib/ProjectCube/Makefile	2025-10-27 10:34:19.034265828 +0100
