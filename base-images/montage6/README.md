@@ -22,6 +22,35 @@ non-zero exit code would end the run. The status file still says
 `stat="ERROR"`, and `mConcatFit` leaves such a pair out of its fit table. Every
 other `mFitplane` error makes `mDiffFit` exit 1.
 
+## mProject patch
+
+`changes.patch` also sets the flag `haveTop` to 0 before `mProject`
+(`MontageLib/Project/montageProject.c`) goes through the rows of the input
+image. Neighboring rows of pixels share their corners, and the flag says
+whether the corners of the previous row can be used again. The first row has
+no previous row, but Montage 6.0 reads the flag there without having set it.
+Without this line, the first row can get its corners from memory that nothing
+has filled, with these effects in tests with a local build:
+
+- The first row of the input image is missing in the output.
+- With output pixels of more than 1 arcsec, some pixels got an area that is
+  far too large. `mDiff` drops every pixel whose area differs from the mean of
+  the overlap by more than a third, so one such area can make it drop the
+  whole overlap. `mDiffFit` then writes "All pixels are blank" and exits 0,
+  and the brightness of the two images is not matched. In a 0.5 degree mosaic
+  of the 2MASS band J at 6 arcsec, 46 of 272 overlaps were lost in this way.
+- Near a celestial pole, `mProject` can take very long: 1,074 s for one 2MASS
+  image at declination 88, and 38 s with the line.
+
+The line does not make the background matching reliable above 1 arcsec. `mDiff`
+also keeps pixels at the edge of an overlap that an image covers only in part,
+and these give a wrong slope when the overlap is only a few pixels wide. In the
+mosaic above, with the line, 271 of the 272 overlaps get a fit, but 28 of these
+fits are wrong: the brightness of the images still has a standard deviation of
+6.8 counts after the correction, against 9.4 before it. `mProject` can also
+still give a pixel a far too large area for a reason other than the flag; at 2
+arcsec, this happened to two pixels in one of the 90 images.
+
 ## Tool check
 
 Montage's build does not stop when a module fails. `MontageLib/Makefile` runs
