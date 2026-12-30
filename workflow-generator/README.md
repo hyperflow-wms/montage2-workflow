@@ -31,7 +31,7 @@ The workflow projects the images that overlap the mosaic or a margin of 1500 arc
 
 Three headers describe the mosaic, on the same pixel grid: `region.hdr` is the mosaic itself, `region-oversized.hdr` adds the margin, and `region-projection.hdr` is another 1200 arcsec wider on each side. All three are inputs of the workflow; only the `mProject` tasks read the last one. It is that wide so that it holds the whole of every 2MASS image that touches the margin: `mProject` fails when its header cuts an image down to a strip of a few pixels.
 
-The workflow also makes a picture of each band's mosaic, such as `1-mosaic.jpg`, and, for a red, a green and a blue band, the color picture `mosaic-color.jpg`. All are JPEG files. `mViewer` can make them for mosaics of up to 65,500 pixels per side, about 18 degrees at 1 arcsec; the largest ones tested had 36,000. Above 65,500 pixels, it cuts the pictures to that size without a message, and those of the single bands are partly wrong. Some viewers open only smaller pictures: ImageMagick on Ubuntu 24.04, for example, at most 32,000 pixels per side.
+The workflow also makes a picture of each band's mosaic, such as `1-mosaic.jpg`, and, for a red, a green and a blue band, the color picture `mosaic-color.jpg`. All are JPEG files. `mViewer` makes correct pictures only for mosaics of up to 46,341 pixels per side, 12.87 degrees at 1 arcsec; the largest ones tested had 36,000. For a larger mosaic, the generator leaves out the pictures and prints a line that says so. Some viewers open only smaller pictures: ImageMagick on Ubuntu 24.04, for example, at most 32,000 pixels per side.
 
 ## Brightness matching
 
