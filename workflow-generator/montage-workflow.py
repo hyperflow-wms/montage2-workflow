@@ -42,6 +42,10 @@ arcsec = 0.000277778
 # the oversized region is this much larger than the output on each side, in arcsec
 margin = 1500
 
+# the longest side of a mosaic, in pixels, for which mViewer of Montage 6.0 makes correct pictures.
+# In a larger mosaic, the number of pixels below the 99.999% level does not fit in its 32-bit count.
+max_picture_side = 46341
+
 common_files = {}
 replica_catalog = {}
 
@@ -112,6 +116,7 @@ def build_transformation_catalog(tc_target, dax):
 
 
 def generate_region_hdr(dax, center, degrees, pixel):
+    """Write the three headers, and return the side of the mosaic in pixels."""
 
     global common_files
 
@@ -154,8 +159,10 @@ def generate_region_hdr(dax, center, degrees, pixel):
         common_files[name] = File(name)
         replica_catalog[name] = {"url": "file://" + os.getcwd() + "/data/" + name, "site_label": "local"}
 
+    return naxis
 
-def add_band(dax, band_id, center, degrees, survey, band, color):
+
+def add_band(dax, band_id, center, degrees, survey, band, color, picture):
 
     global replica_catalog
 
@@ -338,13 +345,16 @@ def add_band(dax, band_id, center, degrees, survey, band, color):
         j.uses(corrected_area, link=Link.INPUT)
     dax.addJob(j)
 
+    if not picture:
+        return
+
     # mViewer - Make the JPEG for this channel
     j = Job(name="mViewer")
     mosaic_jpg = File("%s-mosaic.jpg" %(band_id))
     j.uses(mosaic_fits, link=Link.INPUT)
     j.uses(mosaic_jpg, link=Link.OUTPUT, transfer=True)
     j.addArguments("-ct", "0", "-gray", mosaic_fits, "0s", "99.999%", "gaussian", \
-                   "-out", mosaic_jpg)
+                   "-jpeg", mosaic_jpg)
     dax.addJob(j)
 
 
@@ -370,7 +380,7 @@ def color_jpg(dax, red_id, green_id, blue_id):
             "-red", red_fits, "-1s", "99.999%", "gaussian-log", \
             "-green", green_fits, "-1s", "99.999%", "gaussian-log", \
             "-blue", blue_fits, "-1s", "99.999%", "gaussian-log", \
-            "-out", mosaic_jpg)
+            "-jpeg", mosaic_jpg)
     dax.addJob(j)
 
 
@@ -427,7 +437,8 @@ def main():
     build_transformation_catalog(args.tc_target, dax)
 
     # region.hdr is the template for the ouput area
-    generate_region_hdr(dax, args.center, args.degrees, args.pixel)
+    side = generate_region_hdr(dax, args.center, args.degrees, args.pixel)
+    pictures = side <= max_picture_side
 
     band_id = 0
     color_band = {}
@@ -435,15 +446,18 @@ def main():
         band_id += 1
         (survey, band, color) = band_def.split(":")
         try:
-            add_band(dax, band_id, args.center, args.degrees, survey, band, color)
+            add_band(dax, band_id, args.center, args.degrees, survey, band, color, pictures)
         except ImageError as error:
             print("No images for band %s: %s" %(band_def, error))
             sys.exit(1)
         color_band[color] = band_id
 
     # if we have 3 bands in red, blue, green, try to create a color jpeg
-    if 'red' in color_band and 'green' in color_band and 'blue' in color_band:
+    if pictures and 'red' in color_band and 'green' in color_band and 'blue' in color_band:
         color_jpg(dax, color_band['red'], color_band['green'], color_band['blue'])
+    if not pictures:
+        print("The workflow makes FITS mosaics but no JPEG pictures: the mosaics have %d pixels per side, and "
+              "mViewer makes correct pictures only up to %d" %(side, max_picture_side))
 
     # write out the replica catalog
     fd = open("data/rc.txt", "w")

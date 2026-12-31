@@ -15,7 +15,7 @@ The generated workflows need the Montage 6.0 worker image, `hyperflowwms/montage
 - `--center`: the center of the mosaic, as right ascension and declination in degrees (J2000), such as `"56.5 23.75"`. Names of objects are not accepted.
 - `--degrees`: the length of the mosaic's side in degrees.
 - `--band`: a band as `survey:band:color`; repeat it for each band, but give no band twice. The survey is `2mass`, with the bands `j`, `h` and `k`, or `dss`, with bands such as `DSS2B`, `DSS2R` and `DSS2IR`.
-- `--pixel`: the pixel size of the mosaic in arcsec, 1 by default. Larger pixels make a smaller mosaic of the same region. Sizes above 6 arcsec are not tested, see [Brightness matching](#brightness-matching). The final `mViewer` tasks need about 20 bytes of memory per pixel of the mosaic, so 3 degrees at 1 arcsec (10,800 x 10,800 pixels) take about 2.3 GB.
+- `--pixel`: the pixel size of the mosaic in arcsec, 1 by default. Larger pixels make a smaller mosaic of the same region. Sizes above 6 arcsec are not tested, see [Brightness matching](#brightness-matching). The final `mViewer` tasks need about 14 bytes of memory per pixel of the mosaic, so 3 degrees at 1 arcsec (10,800 x 10,800 pixels) take about 1.6 GB.
 
 ## Output
 
@@ -30,6 +30,8 @@ The generator needs network access. It gets the list of 2MASS images from the im
 The workflow projects the images that overlap the mosaic or a margin of 1500 arcsec around it. The margin helps to match the brightness of neighboring images. DSS images always cover the mosaic itself, but not all of the margin.
 
 Three headers describe the mosaic, on the same pixel grid: `region.hdr` is the mosaic itself, `region-oversized.hdr` adds the margin, and `region-projection.hdr` is another 1200 arcsec wider on each side. All three are inputs of the workflow; only the `mProject` tasks read the last one. It is that wide so that it holds the whole of every 2MASS image that touches the margin: `mProject` fails when its header cuts an image down to a strip of a few pixels.
+
+The workflow also makes a picture of each band's mosaic, such as `1-mosaic.jpg`, and, for a red, a green and a blue band, the color picture `mosaic-color.jpg`. All are JPEG files. `mViewer` makes correct pictures only for mosaics of up to 46,341 pixels per side, 12.87 degrees at 1 arcsec; the largest ones tested had 36,000. For a larger mosaic, the generator leaves out the pictures and prints a line that says so. Some viewers open only smaller pictures: ImageMagick on Ubuntu 24.04, for example, at most 32,000 pixels per side.
 
 ## Brightness matching
 
