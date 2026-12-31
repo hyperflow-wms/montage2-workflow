@@ -106,27 +106,28 @@ Workflows made with the generator of this repository need the Montage 6.0 worker
 
 ### Running on a Single Machine
 
-`scripts/run.sh` runs the workflow in the folder `data` on one machine. The HyperFlow engine, Redis and every task run in containers, so the machine needs only Docker and `bash`, and `wget` for the download of the images. The Docker images are built for amd64.
+`scripts/run.sh` runs the workflow in the folder `data` on one Linux machine (amd64). The HyperFlow engine, Redis and every task run in containers. The machine needs `bash`, Docker with its daemon at `/var/run/docker.sock`, and `wget` and `gzip` for the download. Rootless Docker and Docker Desktop have not been tried.
 
-These commands generate a small workflow, download its images and run it. The workflow makes pictures of the galaxy M51 from three DSS bands. Run the commands in the top directory of the repository. The folder `data` must not exist yet: remove it if it is left from another workflow or from a generator run that failed. `docker pull` gets the current images, because `docker run` keeps using an older one that is already on the machine.
+These commands generate and run a small workflow that makes pictures of the galaxy M51 from three DSS bands. Run them in the top directory of the repository. The folder `data` must not exist yet: remove it if it is left from another workflow or from a generator run that failed. `docker pull` replaces older images on the machine; the script itself pulls the engine.
 
 ```bash
 docker pull hyperflowwms/montage2-generator
-docker pull hyperflowwms/hyperflow
 docker pull hyperflowwms/montage-worker:6.0-latest
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/workdir" hyperflowwms/montage2-generator sh -c 'cd /workdir && generate-workflow --center "202.47 47.2" --degrees 0.25 --pixel 2 --band dss:DSS2B:blue --band dss:DSS2R:green --band dss:DSS2IR:red'
 (cd data && ../scripts/download_fits_files.sh) && ./scripts/run.sh
 ```
 
-The image archive often answers with an error. The download then ends with a list of the missing images, and the workflow does not start. Run the last line again, several times if necessary, until all images are there: it downloads only those that are missing.
+The image archive often answers with an error. The workflow then does not start. Run the last line again until all images are there: it downloads only the missing ones.
 
-The workflow has 58 tasks and uses 12 images, 76 MB in all. After the run, `data` takes about 0.8 GB. In a test without containers, with four tasks at a time, the workflow took 18 minutes, most of them for the 12 `mProject` tasks of five to seven minutes each. The engine runs up to ten tasks at a time.
+The workflow has 58 tasks and uses 12 images, 76 MB in all. After the run, `data` takes about 0.8 GB. In a test without containers, with four tasks at a time, the workflow took 18 minutes. The engine runs up to ten tasks at a time.
 
 The results are in `data`: a mosaic and a picture for each band, `1-mosaic.fits` and `1-mosaic.jpg` to `3-mosaic.fits` and `3-mosaic.jpg`, and the color picture `mosaic-color.jpg`.
 
-The script prints a line when a task starts and when it ends. A failed task shows as `failed:` with its exit code. The engine then goes on with the other tasks, and the script still exits with 0. The logs of the tasks are in `data/logs-hf`. When Docker cannot start the container of a task, the script prints Docker's error and then waits for the task without end: stop it with Ctrl-C.
+The script prints a line when a task starts and when it ends. A failed task shows as `failed:` with its exit code. The engine then goes on, and the script still exits with 0. The logs of the tasks are in `data/logs-hf`. When Docker cannot start a task's container, the script prints Docker's error and waits without end: stop it with Ctrl-C.
 
-Ctrl-C stops the workflow. When you run `scripts/run.sh` again, it starts the workflow from the beginning. Do not start it twice at the same time in one folder: the second run stops the first.
+Ctrl-C stops the workflow; the script then needs a few seconds to remove its containers. The next run starts the workflow from the beginning. While containers of another run use `data`, the script stops with a message. If that run was killed, the command in the message removes them.
+
+At the end, the script removes its containers, and also anybody else's container of the worker image that uses `data` in the network `hyperflow-net`. The network stays. Docker Compose, as in the tests of `1000genome-workflow`, can only create a network of that name after `docker network rm hyperflow-net`.
 
 ## Montage Version Notes
 
