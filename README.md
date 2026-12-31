@@ -106,7 +106,7 @@ Workflows made with the generator of this repository need the Montage 6.0 worker
 
 ### Running on a Single Machine
 
-`scripts/run.sh` runs the workflow in the folder `data` on one Linux machine (amd64). The HyperFlow engine, Redis and every task run in containers. The machine needs `bash`, Docker with its daemon at `/var/run/docker.sock`, and `wget` and `gzip` for the download. Rootless Docker and Docker Desktop have not been tried.
+`scripts/run.sh` runs the workflow in the folder `data` on one Linux machine (amd64). The HyperFlow engine, Redis and every task run in containers. The machine needs `bash`, `flock` (util-linux), Docker with its daemon at `/var/run/docker.sock`, and `wget` and `gzip` for the download. Rootless Docker and Docker Desktop have not been tried.
 
 These commands generate and run a small workflow that makes pictures of the galaxy M51 from three DSS bands. Run them in the top directory of the repository. The folder `data` must not exist yet: remove it if it is left from another workflow or from a generator run that failed. `docker pull` replaces older images on the machine; the script itself pulls the engine.
 
@@ -125,9 +125,9 @@ The results are in `data`: a mosaic and a picture for each band, `1-mosaic.fits`
 
 The script prints a line when a task starts and when it ends. A failed task shows as `failed:` with its exit code. The engine then goes on, and the script still exits with 0. The logs of the tasks are in `data/logs-hf`. When Docker cannot start a task's container, the script prints Docker's error and waits without end: stop it with Ctrl-C.
 
-Ctrl-C stops the workflow; the script then needs a few seconds to remove its containers. The next run starts the workflow from the beginning. While containers of another run use `data`, the script stops with a message. If that run was killed, the command in the message removes them.
+Ctrl-C stops the workflow; the script then needs a few seconds to remove its containers. The next run starts the workflow from the beginning. The script does not start while another run or any container uses `data`. If a run was killed, the message gives the command that removes its running containers. Do this again if the next start still finds some: the old engine starts tasks until it is gone. The finished tasks of a killed run stay; `docker container prune` removes them, with all other stopped containers on the machine.
 
-At the end, the script removes its containers, and also anybody else's container of the worker image that uses `data` in the network `hyperflow-net`. The network stays. Docker Compose, as in the tests of `1000genome-workflow`, can only create a network of that name after `docker network rm hyperflow-net`.
+The network `hyperflow-net` stays after a run. Docker Compose, as in the tests of `1000genome-workflow`, can only create a network of that name after `docker network rm hyperflow-net`.
 
 ## Montage Version Notes
 
