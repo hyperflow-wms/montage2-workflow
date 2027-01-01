@@ -42,4 +42,6 @@ for entry in crate["@graph"]:
         missing.append(f"{folder} has no file {entry['@id']}")
 if missing:
     sys.exit("\n".join(missing))
-description.write_text(json.dumps(crate, indent=2) + "\n")
+new = folder / "ro-crate-metadata.json.part"  # a failed write leaves the description as it was
+new.write_text(json.dumps(crate, indent=2) + "\n")
+new.replace(description)

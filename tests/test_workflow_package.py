@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import pathlib
+import resource
 import subprocess
 import sys
 import tempfile
@@ -232,6 +233,12 @@ class AddImageCopyTest(PackageTest):
         (self.data / table).unlink()
         output = self.run_script("scripts/add-image-copy.py", self.data, self.sums, status=1)
         self.assertIn(table, output)
+        self.assertEqual((self.data / "ro-crate-metadata.json").read_bytes(), description)
+
+    def test_keeps_the_description_when_the_write_fails(self):
+        description = (self.data / "ro-crate-metadata.json").read_bytes()
+        self.run_script("scripts/add-image-copy.py", self.data, self.sums, status=1,
+                        preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (1000, 1000)))
         self.assertEqual((self.data / "ro-crate-metadata.json").read_bytes(), description)
 
 

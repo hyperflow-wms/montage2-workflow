@@ -106,6 +106,8 @@ Every `data` folder that the generator makes is a package. So you can generate a
 scp -r data <user>@<cluster>:<folder>
 ```
 
+Use a new `<folder>`, which does not exist yet, for each package. `scp` copies into a folder that exists, as `<folder>/data`. DSS images have the same names in every workflow, so in a folder with the images of another package, the old images would stay.
+
 Then fetch the images into the copy, on the cluster:
 
 - `scripts/download_fits_files.sh`, as shown above, reads their addresses from `rc.txt` in the same folder.
@@ -114,6 +116,8 @@ Then fetch the images into the copy, on the cluster:
 ### Prepare a ready-made package
 
 A ready-made package is for other people to run. Its images also have a copy in S3, at `https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/<name>/`, where `<name>` is the name of the package folder. `scripts/add-image-copy.py` adds the addresses of this copy and the checksums of the files to the description. It does not copy the images.
+
+Use each package name only once, and do not change its images in S3 afterwards, because the name is part of their addresses.
 
 1. Copy `workflow.json`, `ro-crate-metadata.json` and the tables and headers that the description lists into a folder with the name of the package. Leave out the other files of `data`: `rc.txt` and `tc.txt` hold paths of your machine.
 2. Run `sha256sum *.fits > sums.txt` in the folder with the images, as they were downloaded. They can be on another machine.

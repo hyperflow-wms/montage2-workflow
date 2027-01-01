@@ -569,11 +569,13 @@ class EndToEndTest(unittest.TestCase):
 
         self.assertEqual(result.returncode, 0, result.stdout)
         workflow = json.loads((folder / "data" / "workflow.json").read_text())
-        inputs = {workflow["signals"][signal]["name"] for signal in workflow["ins"]}
+        read, written = ({workflow["signals"][signal]["name"] for task in workflow["processes"] for signal in task[key]}
+                         for key in ("ins", "outs"))
         text = (folder / "data" / "ro-crate-metadata.json").read_text()
         entries = json.loads(text)["@graph"]
         files = [entry for entry in entries if "File" in entry["@type"]]
-        self.assertCountEqual([entry.get("localPath", entry["@id"]) for entry in files], ["workflow.json", *inputs])
+        self.assertCountEqual([entry.get("localPath", entry["@id"]) for entry in files],
+                              ["workflow.json", *(read - written)])
         root = next(entry for entry in entries if entry["@id"] == "./")
         self.assertCountEqual([part["@id"] for part in root["hasPart"]], [entry["@id"] for entry in files])
         for words in "A Montage workflow of 58 tasks ", " around 57.0 24.0 ", " 10 arcsec per pixel":

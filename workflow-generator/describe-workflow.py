@@ -82,6 +82,7 @@ graph = [
     {"@id": "workflow.json", "@type": ["File", "SoftwareSourceCode", "ComputationalWorkflow"], "name": name,
      "encodingFormat": "application/json", "programmingLanguage": {"@id": "#hyperflow"},
      "runtimePlatform": "hyperflowwms/montage-worker:6.0-latest"},
+    # RO-Crate requires a version; this one has run workflows of this generator
     {"@id": "#hyperflow", "@type": "ComputerLanguage", "name": "HyperFlow", "version": "1.12.0",
      "url": "https://github.com/hyperflow-wms/hyperflow"},
     {"@id": PROFILE, "@type": ["CreativeWork", "Profile"], "name": "Workflow RO-Crate", "version": "1.1"},
