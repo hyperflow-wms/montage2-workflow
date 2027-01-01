@@ -132,7 +132,7 @@ hflow fetch "https://raw.githubusercontent.com/hyperflow-wms/montage2-workflow/<
 
 `<commit>` is a commit or a tag of this repository that has the package. The command needs a HyperFlow version newer than 1.13.0. It can also run with Docker, see the [README of HyperFlow](https://github.com/hyperflow-wms/hyperflow#readme).
 
-Then run the workflow in `<folder>`, see [Running Workflows](#running-workflows). The description names the worker image.
+To run the workflow on one machine, fetch the package into a new folder `data` at the top of a checkout of this repository. Then start `./scripts/run.sh` there, as in [Running on a Single Machine](#running-on-a-single-machine). The script uses the worker image `hyperflowwms/montage-worker:6.0-latest`. The description names the exact image that the package was made for, `6.0-je1.4.3` with its digest.
 
 The description also has the credit text for the images, and what their archive says about a licence. The DSS images may not be used commercially.
 
@@ -146,8 +146,8 @@ Use each package name only once, and do not change its images in S3 afterwards, 
 
 1. Copy `workflow.json`, `ro-crate-metadata.json` and the tables and headers that the description lists into a folder with the name of the package. Leave out the other files of `data`: `rc.txt` and `tc.txt` hold paths of your machine.
 2. Make these changes in the folder:
-   - In the description, replace the tag `6.0-latest` of the worker image with the tag of a version, such as `6.0-je1.4.3`, so that the package keeps its worker.
-   - For DSS images, replace the end of the credit text, from "The copyright holders and the further texts" on, with the texts for the plates that the images come from. They are on the two pages that it names. The header of each image names its survey and copyright holder.
+   - In the description, replace the tag `6.0-latest` of the worker image with the tag of a version and its digest, in the form `6.0-je1.4.3@sha256:<digest>`. `docker pull` prints the digest. A tag alone can get a new image, so only the digest makes sure that the package keeps its worker.
+   - For DSS images, replace the last part of the DSS paragraph in the credit text, from "The copyright holders and the further texts" to the end of that paragraph, with the texts for the plates that the images come from. They are on the two pages that it names. The credit of another survey, such as 2MASS, is a paragraph of its own and stays. The header of each image names its survey and copyright holder.
    - If `workflow.json` is larger than 50 MB, write it without indentation, with `python3 -m json.tool --compact workflow.json new.json`, and rename `new.json` to `workflow.json`. GitHub warns about files above 50 MB and refuses those above 100 MB.
 3. Run `sha256sum *.fits > sums.txt` in the folder with the images, as they were downloaded. They can be on another machine.
 4. Run `scripts/add-image-copy.py <package folder> sums.txt`.

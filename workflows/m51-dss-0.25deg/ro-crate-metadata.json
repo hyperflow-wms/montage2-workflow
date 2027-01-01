@@ -119,7 +119,7 @@
       "programmingLanguage": {
         "@id": "#hyperflow"
       },
-      "runtimePlatform": "hyperflowwms/montage-worker:6.0-je1.4.3",
+      "runtimePlatform": "hyperflowwms/montage-worker:6.0-je1.4.3@sha256:f2256a1f197170b1a2a0ffe33d333dca43051fffaaae6fd1f428394971ef6f68",
       "sha256": "b88c8057e33cd17f7c540490ee27c145de122ff619be9bc50d2c206f45255fe8"
     },
     {
