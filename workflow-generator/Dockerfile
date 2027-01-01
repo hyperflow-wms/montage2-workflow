@@ -12,3 +12,7 @@ COPY . .
 
 ENV PATH /montage-workflow-v2:$PATH
 ENV PYTHONPATH=/montage-workflow-v2
+
+# the version of this image, for the descriptions that describe-workflow.py writes
+ARG VERSION
+ENV GENERATOR_VERSION=$VERSION

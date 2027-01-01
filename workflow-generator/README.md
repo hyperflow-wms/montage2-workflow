@@ -22,6 +22,7 @@ The generated workflows need the Montage 6.0 worker image, `hyperflowwms/montage
 The generator creates the folder `data` in the current directory. It stops if the folder exists, so remove `data` after a failed run. The folder holds:
 
 - `workflow.json`: the workflow graph;
+- `ro-crate-metadata.json`: the description of the workflow as a [package](../README.md#workflow-packages). It gives the licence and the credit text of the surveys `2mass` and `dss`; for another survey it says that the generator does not know them;
 - `rc.txt`: the images that the workflow uses, with their URLs, for `scripts/download_fits_files.sh`;
 - the headers and tables of the mosaic and its images (`.hdr`, `.tbl`).
 
@@ -46,4 +47,4 @@ Known limits:
 
 ## Tests
 
-`tests/test_workflow_generator.py` in the repository's top directory tests the generator. The CI workflow `montage2-generator` runs it in the built image, which has the Montage tools that the end-to-end test needs.
+`tests/test_workflow_generator.py` and `tests/test_workflow_package.py` in the repository's top directory test the generator. The CI workflow `montage2-generator` runs them in the built image, which has the Montage tools that the end-to-end test needs.

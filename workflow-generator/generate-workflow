@@ -9,4 +9,5 @@ montage-workflow.py "$@"
 hflow-convert-dax data/montage.dax > data/workflow.json.part
 rm data/montage.dax
 editWorkflow.py -n montage2 -v 1.0.0 -s $degree -p data/workflow.json.part
+describe-workflow.py "$@"
 mv data/workflow.json.part data/workflow.json
