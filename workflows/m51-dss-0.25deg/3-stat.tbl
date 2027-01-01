@@ -1,0 +1,10 @@
+|cntr1|cntr2|                      plus|                     minus|                   diff|                   stat|
+| long| long|                      char|                      char|                   char|                   char|
+|     |     |                          |                          |                       |                       |
+| null| null|                      null|                      null|                   null|                   null|
+     0     1 poss2ukstu_ir_001_001.fits poss2ukstu_ir_001_002.fits diff.000000.000001.fits 3-fit.000000.000001.txt 
+     0     2 poss2ukstu_ir_001_001.fits poss2ukstu_ir_002_001.fits diff.000000.000002.fits 3-fit.000000.000002.txt 
+     0     3 poss2ukstu_ir_001_001.fits poss2ukstu_ir_002_002.fits diff.000000.000003.fits 3-fit.000000.000003.txt 
+     1     2 poss2ukstu_ir_001_002.fits poss2ukstu_ir_002_001.fits diff.000001.000002.fits 3-fit.000001.000002.txt 
+     1     3 poss2ukstu_ir_001_002.fits poss2ukstu_ir_002_002.fits diff.000001.000003.fits 3-fit.000001.000003.txt 
+     2     3 poss2ukstu_ir_002_001.fits poss2ukstu_ir_002_002.fits diff.000002.000003.fits 3-fit.000002.000003.txt 

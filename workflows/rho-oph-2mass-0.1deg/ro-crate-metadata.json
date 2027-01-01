@@ -1,0 +1,2114 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.3/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Montage workflow: 2MASS, 0.1 degrees around 246.8 -24.5",
+      "description": "A Montage workflow of 757 tasks for HyperFlow. It makes a mosaic of the sky around 246.8 -24.5 (right ascension and declination in degrees, J2000) in the bands 2mass j, 2mass h, 2mass k, 0.1 degrees wide, 1 arcsec per pixel. To fetch its images with hflow fetch, you need a HyperFlow version newer than 1.13.0. Made with hyperflowwms/montage2-generator:v1.3.0-19-g9687e33 and the command: generate-workflow --center '246.8 -24.5' --degrees 0.1 --band 2mass:j:red --band 2mass:h:green --band 2mass:k:blue",
+      "datePublished": "2027-01-01",
+      "license": "The page of the 2MASS archive about credit, https://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/sec1_8b.html, names no licence and no condition on redistribution. It asks: \"Please include the following standard acknowledgment in any published material that makes use of 2MASS data products\". The acknowledgment is in creditText.",
+      "creditText": "This publication makes use of data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology, funded by the National Aeronautics and Space Administration and the National Science Foundation.",
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1"
+        }
+      ],
+      "mainEntity": {
+        "@id": "workflow.json"
+      },
+      "hasPart": [
+        {
+          "@id": "workflow.json"
+        },
+        {
+          "@id": "1-corrected.tbl"
+        },
+        {
+          "@id": "1-projected.tbl"
+        },
+        {
+          "@id": "1-stat.tbl"
+        },
+        {
+          "@id": "2-corrected.tbl"
+        },
+        {
+          "@id": "2-projected.tbl"
+        },
+        {
+          "@id": "2-stat.tbl"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840056.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910221.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910233.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910245.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910257.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910267.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920009.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920021.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920033.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920044.fits.gz"
+        },
+        {
+          "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920056.fits.gz"
+        },
+        {
+          "@id": "3-corrected.tbl"
+        },
+        {
+          "@id": "3-projected.tbl"
+        },
+        {
+          "@id": "3-stat.tbl"
+        },
+        {
+          "@id": "region-oversized.hdr"
+        },
+        {
+          "@id": "region-projection.hdr"
+        },
+        {
+          "@id": "region.hdr"
+        }
+      ]
+    },
+    {
+      "@id": "workflow.json",
+      "@type": [
+        "File",
+        "SoftwareSourceCode",
+        "ComputationalWorkflow"
+      ],
+      "name": "Montage workflow: 2MASS, 0.1 degrees around 246.8 -24.5",
+      "encodingFormat": "application/json",
+      "programmingLanguage": {
+        "@id": "#hyperflow"
+      },
+      "runtimePlatform": "hyperflowwms/montage-worker:6.0-je1.4.3",
+      "sha256": "36d98e846c9487ebbf0894aad01f24b11f4dad62e79027678c4790c7afef3fbd"
+    },
+    {
+      "@id": "#hyperflow",
+      "@type": "ComputerLanguage",
+      "name": "HyperFlow",
+      "version": "1.12.0",
+      "url": "https://github.com/hyperflow-wms/hyperflow"
+    },
+    {
+      "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Workflow RO-Crate",
+      "version": "1.1"
+    },
+    {
+      "@id": "1-corrected.tbl",
+      "@type": "File",
+      "sha256": "64cb776641af66e6679d4bdb599047fa50e962d68cf0227a446fd9a849112c63"
+    },
+    {
+      "@id": "1-projected.tbl",
+      "@type": "File",
+      "sha256": "ecf23de699b5be197a2c1ef4b2ce7f77305681e02df0bd3954519c44c94658ec"
+    },
+    {
+      "@id": "1-stat.tbl",
+      "@type": "File",
+      "sha256": "d4b1ef07a248af57c31133dfd2c05f789520f53b8533bff29c795d978cbfd4f4"
+    },
+    {
+      "@id": "2-corrected.tbl",
+      "@type": "File",
+      "sha256": "0e5989d88d4139318d1e4217ce85f2fb381e1a25abf6339600cc26c28463b2ad"
+    },
+    {
+      "@id": "2-projected.tbl",
+      "@type": "File",
+      "sha256": "5e50b3d5edbeb22397c5ad4da29fb4a4c52998cea52eb60bbe17eb4c9f3767d8"
+    },
+    {
+      "@id": "2-stat.tbl",
+      "@type": "File",
+      "sha256": "43c6f9bf328ac3f4d4b57cb71c5a5647980a97028df9b9d384c33777d3c7e0a1"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-h1130221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-h1130221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130221.fits.gz"
+      ],
+      "sha256": "819ccddc3ba315092f36bfa905e4d619104ac65e5772bfd1e7d222dbb3768b00"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-h1130233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-h1130233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130233.fits.gz"
+      ],
+      "sha256": "4ace4f559f74d922073e60175d73b1a0ca20045bb2c704ed29822c4467ddee6d"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-h1130245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-h1130245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130245.fits.gz"
+      ],
+      "sha256": "2b6e54cc9ae58ba927ea364fea71c6e32cd0d9576d6873086ed11806106aaf79"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-h1130257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-h1130257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130257.fits.gz"
+      ],
+      "sha256": "614fde97c6651fc7576a910a2bb3aa2e8b84afd5f2a62306cef2a81818f02655"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-h1130267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-h1130267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/hi1130267.fits.gz"
+      ],
+      "sha256": "f1ac38388071ba4eb4943b0da1a71a0f243883e1526731f26a0a3b1d4bebfa56"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-j1130221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-j1130221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130221.fits.gz"
+      ],
+      "sha256": "3a5691fef66949b05058c2942e028ae66ea963db73848a34b03cba94669d34f6"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-j1130233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-j1130233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130233.fits.gz"
+      ],
+      "sha256": "d2199092bc3ae03a952632c1c18994b3833cc6e9a8070c9561d118c3dca06ca9"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-j1130245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-j1130245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130245.fits.gz"
+      ],
+      "sha256": "1a56e7834ac8cb9fbb381ab0666e5244d28d2cf99b14666829784ffde8b5c241"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-j1130257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-j1130257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130257.fits.gz"
+      ],
+      "sha256": "1aca90e32b0f0ea02079da0cc05bea9cc04954551027b52112e92ac621f803c6"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-j1130267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-j1130267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ji1130267.fits.gz"
+      ],
+      "sha256": "417865eacc26bdca15288a592bc2b0f0e5976109a4221f16572551727fa9c1ea"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-k1130221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-k1130221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130221.fits.gz"
+      ],
+      "sha256": "9757c1f3988712e0bae70566e94ecdff1619904160163983e9fbb92dc2faa1a2"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-k1130233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-k1130233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130233.fits.gz"
+      ],
+      "sha256": "b5dfd0d49e60f198633c4a9576da9f9f482cc89632c1304b3641f0bac2a1a642"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-k1130245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-k1130245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130245.fits.gz"
+      ],
+      "sha256": "8aa97cb46f2c8f07ef32ca1f3416492807ad52b60e6c99e6c2a2a85e3285873c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-k1130257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-k1130257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130257.fits.gz"
+      ],
+      "sha256": "a1eb6354572d055002b191ed1ee4eb41aebbe6f7a1a07b4684521c1dd7e7467c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-000316s-k1130267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-000316s-k1130267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/000316s/s113/image/ki1130267.fits.gz"
+      ],
+      "sha256": "de442d17490efdbf7b2ba7f969b3a902c86b98bdb83d3a22ed2f7b30d7cd34d3"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-h0770009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-h0770009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770009.fits.gz"
+      ],
+      "sha256": "05a0484a4510e76c0578735797732450cb1298ecc4c94df15203d869fc817e4a"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-h0770021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-h0770021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770021.fits.gz"
+      ],
+      "sha256": "3e34201d0fe5544d30eb62784d8bd61c5cdee32ef39ea817b81179c307daa6e0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-h0770033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-h0770033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770033.fits.gz"
+      ],
+      "sha256": "d76588665cbae72e9dd1e021ac669466cd009efaed2238604c51fb6d52f9e2a9"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-h0770044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-h0770044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770044.fits.gz"
+      ],
+      "sha256": "8f7ae50168e4e4962dfe4cdd90031d9ada2a4ea181173bc3f51469e34cd16291"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-h0770056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-h0770056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/hi0770056.fits.gz"
+      ],
+      "sha256": "8e3732a57e4c48bee3519732bd9d17d684cf5f5c4ef02a470f8a1e86cce7abea"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-j0770009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-j0770009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770009.fits.gz"
+      ],
+      "sha256": "be9dabf73550e0df2962b52049ac5685b6e23ac002414fc95c4ab59720f0647b"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-j0770021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-j0770021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770021.fits.gz"
+      ],
+      "sha256": "cd9c6c70c4de5b4edcb6682e7c47a33fe5883d399e11eed7f34a3aa50d1dcef4"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-j0770033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-j0770033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770033.fits.gz"
+      ],
+      "sha256": "a82e3606f64fcdd1e95996c62b59af1f039e1f831856a35a255fc006ee2742c5"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-j0770044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-j0770044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770044.fits.gz"
+      ],
+      "sha256": "460de680169f36e7a27dcd2969982e1b31682ca1c9a5d50017c65013fe5f28e0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-j0770056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-j0770056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ji0770056.fits.gz"
+      ],
+      "sha256": "f4f8f1af9cda11e7268062d1eabe34b49f9a76db2f75326e53fe3bb33db6530c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-k0770009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-k0770009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770009.fits.gz"
+      ],
+      "sha256": "3156045d03aac10541beab7150ba579d88d75f66d1b09cc3246384be6bd55fa8"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-k0770021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-k0770021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770021.fits.gz"
+      ],
+      "sha256": "2b59162e5b19c5cc255482ae4ed5de6abb2d10d10a3bf20aa4312563bdcc1fa5"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-k0770033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-k0770033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770033.fits.gz"
+      ],
+      "sha256": "4ec00855217bc54e469b94a7a0445a4d7376fdbdd196ffeee37644716c3880e0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-k0770044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-k0770044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770044.fits.gz"
+      ],
+      "sha256": "11cfac4f97b6aa32679f7e35c1b3b7eabe478b1388e2a4f7f78643369c855e11"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980321s-k0770056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980321s-k0770056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980321s/s077/image/ki0770056.fits.gz"
+      ],
+      "sha256": "2282ba866cf688cfef5788dabf64ddbc588c40188f48b7526dd0273f72606301"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0490221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0490221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490221.fits.gz"
+      ],
+      "sha256": "e25e43d00ddee9fd5158dbf86b034a0e32961fd53c9665b54e77f198b6563a6f"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0490233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0490233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490233.fits.gz"
+      ],
+      "sha256": "6c6eaaf6e309981e927150b3d28a7d09abcd92defee61cac1ba6f77f703ef4e5"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0490245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0490245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490245.fits.gz"
+      ],
+      "sha256": "658db46f93e31dce69dee42f366ede19d0d0a8a30fab2fb75d6f67a161a86779"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0490257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0490257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490257.fits.gz"
+      ],
+      "sha256": "963e4aeeb1e62dc172884f771b8e149fe69abc20273f4a307a10a5c84478b979"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0490267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0490267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/hi0490267.fits.gz"
+      ],
+      "sha256": "662677cc6d6669e8d23601a9d698ad9e59526f0481fa1774276b9b2899dac68c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0500009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0500009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500009.fits.gz"
+      ],
+      "sha256": "380118e4c272025a434dd28f1576de2ed8dd27a554e5114146766cda02a1ba6f"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0500021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0500021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500021.fits.gz"
+      ],
+      "sha256": "4c3a4bc531130afa6b9863da7a8ee2c6547920833a6a42a2cbec2d0af613e691"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0500033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0500033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500033.fits.gz"
+      ],
+      "sha256": "8bc540a47ecd47f21740e5085a529b59189bb89897de722e62df3968ad21acf0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0500044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0500044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500044.fits.gz"
+      ],
+      "sha256": "14181cda1acd98ff85d8fd0d051726055530981b3d69164004b6c6129199992c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-h0500056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-h0500056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/hi0500056.fits.gz"
+      ],
+      "sha256": "124705bb53486979b5f561123e1fd43e5f65a2e6fd88b63c9f6145cc75b1532f"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0490221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0490221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490221.fits.gz"
+      ],
+      "sha256": "19cfbaca2a1c4534f2eb4a8e4e38bcadfb9d3ad514db05b03b58f458a1ddc701"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0490233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0490233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490233.fits.gz"
+      ],
+      "sha256": "2ee27b7fc8ec0d1bd7f36415605eb86b689ba7cacc9ca2cdb43f07a636be3b89"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0490245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0490245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490245.fits.gz"
+      ],
+      "sha256": "d9cfa62fc0b12177f4e7f23bb8a51070b658401c03eef67ff63f2c76090301f5"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0490257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0490257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490257.fits.gz"
+      ],
+      "sha256": "c8ff210cff59a33765b67ce2a2ceb8c63ddcf809aae5243cf64bceae167213c8"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0490267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0490267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ji0490267.fits.gz"
+      ],
+      "sha256": "33eaa12aa2319b800922a7659f1040f184dfddaac58a08fe6280e4d16739567f"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0500009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0500009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500009.fits.gz"
+      ],
+      "sha256": "c63d1490603c4d8cfe78a8ba3c6a8235c76cad068b6d212d4e83a35276743d06"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0500021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0500021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500021.fits.gz"
+      ],
+      "sha256": "31e70c9dccaee1978277f67200d6e1d1bf4dd0cb8ebb0a4c80cbc42c1bf5cfb7"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0500033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0500033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500033.fits.gz"
+      ],
+      "sha256": "f83b5e3c15337e9f54f5f29882e91386bfdbc7580a9904e0f6c76e968e0fa4ca"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0500044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0500044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500044.fits.gz"
+      ],
+      "sha256": "cf5414ff273b32986e83dafa01e5149733ff9235f02da9c42e3f9ca085b142ec"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-j0500056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-j0500056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ji0500056.fits.gz"
+      ],
+      "sha256": "fade6aaafbac572ee91d10885d5dd65a0163b10210c875cd090ba90756653669"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0490221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0490221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490221.fits.gz"
+      ],
+      "sha256": "6f57bd2a47cf8869ee3e40d87ce2ccadf3ace9bb2ad8a32068776f49bb375a62"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0490233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0490233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490233.fits.gz"
+      ],
+      "sha256": "aefd83212ca351e28819f14c5d92977e61efc6a974917370a292624fd3ffeada"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0490245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0490245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490245.fits.gz"
+      ],
+      "sha256": "50a34199a24f775da993571385b0fb8eff00fd7c38ea54f06525b56a6de25804"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0490257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0490257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490257.fits.gz"
+      ],
+      "sha256": "ab5a772ddc6619c0fc23402ffd26478c195093f86ffac5c1525667e8cfa81f1a"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0490267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0490267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s049/image/ki0490267.fits.gz"
+      ],
+      "sha256": "9c41b169db140ac620e482861d4cdc915077c897bc3c4d8ae6e070c171918c45"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0500009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0500009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500009.fits.gz"
+      ],
+      "sha256": "d235318de7a97ff5a98b1b91429faed3be4e596bd06be625c8e83a6188cdbef3"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0500021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0500021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500021.fits.gz"
+      ],
+      "sha256": "fec2c0f45845f5488a3876d1e551c9c9b59613a7254547906ed8012f116f8f78"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0500033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0500033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500033.fits.gz"
+      ],
+      "sha256": "4d23e1e7315ded737a252f9f8d1ce30c22d6a975935335ce6784dfa2fe68b4c1"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0500044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0500044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500044.fits.gz"
+      ],
+      "sha256": "91f52b5b06051d8c55d82d9f0c3956cfc3e5d1bc38dacf1cf3c943884bd50b69"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-980709s-k0500056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-980709s-k0500056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/980709s/s050/image/ki0500056.fits.gz"
+      ],
+      "sha256": "757512457fb24efe5b28d955c6ebd1a47966e7dd38d941c9291497a29fff9aed"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0810221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0810221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810221.fits.gz"
+      ],
+      "sha256": "0c94fde2b63655be56e0e3910a26b2a7ec63464f9ff15ea425a1bf89582206c8"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0810233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0810233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810233.fits.gz"
+      ],
+      "sha256": "c7bd1a848f02c82654aa214b1a944448b74ccd9a3a0829d7c048112992f4793e"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0810245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0810245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810245.fits.gz"
+      ],
+      "sha256": "731199c4782ca93e92dee4c182348bd2c2fde7ab5e53fb451dfd1e7960d1c805"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0810257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0810257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810257.fits.gz"
+      ],
+      "sha256": "d8623643d1457b9fcc98443da1b0d62ed970b86a7fa428c3178895efef206cf1"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0810267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0810267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/hi0810267.fits.gz"
+      ],
+      "sha256": "a9e324db3cc458a1227c095e06e98330a2f10e18b63da3889b702410b9e29af2"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0820009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0820009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820009.fits.gz"
+      ],
+      "sha256": "6c87ef9512188aaa3da8c0b3b101e03e359a5122907e5b4111b807cee371778b"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0820021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0820021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820021.fits.gz"
+      ],
+      "sha256": "127e73f05b4a76837eac56a0bd6beccfceb23478c2ea7b747c0b8f620e71ca14"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0820033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0820033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820033.fits.gz"
+      ],
+      "sha256": "11b26aa3f1fc8e10c8494e20a6e9438de1a390148cab311519170a2a34c34f04"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0820044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0820044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820044.fits.gz"
+      ],
+      "sha256": "ad191ae8d6eac3f3781375aa3b57f5992c6c3c24e871141af84656a8673a1040"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0820056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0820056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/hi0820056.fits.gz"
+      ],
+      "sha256": "d5399d092fb9c423edf983233274a7afcbf75fa2b83a337999d32fa5a10dd00d"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0830221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0830221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830221.fits.gz"
+      ],
+      "sha256": "b2e60dfb22338445a7f71d4aa3f402737bc44b9a41aaeb05c948b563c14b77ed"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0830233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0830233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830233.fits.gz"
+      ],
+      "sha256": "df0f30cdf8eb012e394446c29bc208b1f632d9289cd69edda8a06e00738bf737"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0830245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0830245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830245.fits.gz"
+      ],
+      "sha256": "299d33dee8e4e05d376f601558990368706098f1bb162660c588d871c2640bac"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0830257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0830257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830257.fits.gz"
+      ],
+      "sha256": "73574f259b0916b036e10be959d39d6a41d19ddc512a146c5335c1ac0ce3cb45"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0830267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0830267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/hi0830267.fits.gz"
+      ],
+      "sha256": "2c230acb1061cdcab2a9acd1bb8c7802354c06d51513bc55cfc418e075cd3ae0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0840009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0840009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840009.fits.gz"
+      ],
+      "sha256": "9b1265f3be1ed5d6743ec31c5b261492895d4ecff1516078bcaf805110b4af64"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0840021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0840021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840021.fits.gz"
+      ],
+      "sha256": "cfc3e3b10912f63130bcf44029c703e360af127d9707d28c13503c0621f48852"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0840033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0840033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840033.fits.gz"
+      ],
+      "sha256": "13d580835f77ceef449c85d2da4f77c23bc63e4a3136789e5fb42b38bf88d193"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0840044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0840044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840044.fits.gz"
+      ],
+      "sha256": "b0233d09d2dd88eec93f7725c7b91d0e5eaf32dffc53e45955a53717be499e8e"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0840056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0840056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/hi0840056.fits.gz"
+      ],
+      "sha256": "922504b437ef8a3db8b4a9eb734d94c1fcbf5d367efb9b699e79e253690a1022"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0910221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0910221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910221.fits.gz"
+      ],
+      "sha256": "e7ef227b908d0f7af1bc516252b1a084b2cc456ea5287773d9abd6e31aadf7fd"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0910233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0910233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910233.fits.gz"
+      ],
+      "sha256": "3233d8a5507e3891f85cc2af0bbbb47d70010c46bdaca345f5a4417b85289178"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0910245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0910245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910245.fits.gz"
+      ],
+      "sha256": "31d970432ce725321f84e579227392aae1c3ea24221c97d9067db73d9a56be36"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0910257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0910257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910257.fits.gz"
+      ],
+      "sha256": "2847026278047ac6d5b40eb29d25807a0116a1999b872c91b731f22f3b7bd8cb"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0910267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0910267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/hi0910267.fits.gz"
+      ],
+      "sha256": "54415dd3811daf2132b4592867be6f193279b0f414ab46199641c0d015af4f97"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0920009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0920009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920009.fits.gz"
+      ],
+      "sha256": "b0c640344f23e88fde5c459677626237f06c34e73ebe4d95b4264bfc38cd1861"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0920021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0920021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920021.fits.gz"
+      ],
+      "sha256": "25eb0b134667c844ad77f51d94469e8256605977656c797be4bf84f3d5176453"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0920033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0920033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920033.fits.gz"
+      ],
+      "sha256": "d0b537274dc0daae2ad7e131f48088975241be2dd75ff1866f07d2fc2fd334fa"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0920044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0920044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920044.fits.gz"
+      ],
+      "sha256": "7b683ada3363f4a48139673be0917fb24667d769fce7592af0054532f1cfc5b2"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-h0920056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-h0920056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/hi0920056.fits.gz"
+      ],
+      "sha256": "a7b9c1756a3d41e6c4f5266513ad64ce40a339adf3a84b84bedfdc3dd1f81855"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0810221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0810221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810221.fits.gz"
+      ],
+      "sha256": "5f8a04549af3e4d1a17a1eada5f32ccd114bd0535f469a5ef88adeb99a46c079"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0810233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0810233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810233.fits.gz"
+      ],
+      "sha256": "75f6bb1081da76955035fe92fd6e25e6d5ec016d0c6501f767c636ec46d3279a"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0810245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0810245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810245.fits.gz"
+      ],
+      "sha256": "99326376af0d7c17f74459b4f8a7b9a0001a936917313e3f6e5a603fc7322a60"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0810257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0810257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810257.fits.gz"
+      ],
+      "sha256": "fc073ff191ae0ba3252c93458f984f78e004e1515c0928e815c6841509778609"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0810267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0810267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ji0810267.fits.gz"
+      ],
+      "sha256": "174fef0f8624691ebe9e69af40f574ae52a9ecffe05b76ea03dc863c9a1b95d0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0820009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0820009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820009.fits.gz"
+      ],
+      "sha256": "e3f809b736dfc018117c726a112e4eed18763b3a5bb0bdfeea40be39f3162b26"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0820021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0820021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820021.fits.gz"
+      ],
+      "sha256": "45ed7502e1eb2cf84c7d2ad050bfa019eadc65b1cb50233a183acca6f6ee9f1b"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0820033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0820033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820033.fits.gz"
+      ],
+      "sha256": "63e693293b5cce7d19aff19bccb26b2607b874dad6558770c8ae489308398cf3"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0820044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0820044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820044.fits.gz"
+      ],
+      "sha256": "329161acd2e74f1f17612ad50dc138f6a4177aac88e045c6746eb5910b8d6ac5"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0820056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0820056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ji0820056.fits.gz"
+      ],
+      "sha256": "2df657db233946199166884000cbd26dd70c408c032ba461b41e58e8a38b9831"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0830221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0830221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830221.fits.gz"
+      ],
+      "sha256": "274fc0391015334ae3f87db93f13ccd02618b3bbd0aa6fa6852fd737d1f104cc"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0830233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0830233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830233.fits.gz"
+      ],
+      "sha256": "83bf75046d8182e452002eef53d4f3b678cbcaa24edf9f6f10fdc4be659f46ad"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0830245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0830245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830245.fits.gz"
+      ],
+      "sha256": "19ed3c97676e44c50e8d957b3d2595bb4364ba8d4633363c3c811e599b5d2265"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0830257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0830257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830257.fits.gz"
+      ],
+      "sha256": "9294284431a0bc48c4871ab6125e8fc01dbd70170b688953db328bba4246f33d"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0830267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0830267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ji0830267.fits.gz"
+      ],
+      "sha256": "f9585d1546040ee653ceb19705a66500ba9c2c86a55af8013cda3cf27bd2ecb1"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0840009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0840009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840009.fits.gz"
+      ],
+      "sha256": "be8925bfb79884f51ce3a7cd9335c689b5e5aeb7cf6c3ebb40de55d10a27226e"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0840021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0840021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840021.fits.gz"
+      ],
+      "sha256": "d69e1b595a26ecf2d477437eb979c8ad690647ca9b60a5a75445bff5e6954b0a"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0840033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0840033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840033.fits.gz"
+      ],
+      "sha256": "8cc3a4b645a37e9f7c3036d7397c7744cdaa816d371af4af4378e08b4b5ead13"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0840044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0840044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840044.fits.gz"
+      ],
+      "sha256": "02aa477ab2afa1df73eaa090b5b9260cd1890c1642553637e7fc6e9ac7a833a9"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0840056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0840056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ji0840056.fits.gz"
+      ],
+      "sha256": "31391da9fa5f3968ec8a2463c113b0b4a69e8cc7310151714c8e845ad784f4a0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0910221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0910221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910221.fits.gz"
+      ],
+      "sha256": "fa5f9b591cd4d466e32a6edb2846f987d64127104298b14184a5f16507a689a7"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0910233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0910233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910233.fits.gz"
+      ],
+      "sha256": "ace37cad39e4fb4625d7895c2abfcd9780e469fcfdd68611bf310b059f89e31d"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0910245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0910245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910245.fits.gz"
+      ],
+      "sha256": "f0020abdf2c3f2eb9a216b8b6271fb24770c2d36a1a8497cf138a29dfb7a4aed"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0910257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0910257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910257.fits.gz"
+      ],
+      "sha256": "3a9911c7dcd66b6fb4dcf6641af5e76b4ceb469070317add321a35b7bfa434b9"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0910267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0910267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ji0910267.fits.gz"
+      ],
+      "sha256": "1dfcd1edaadffc3b5d80163d2526b9ad179b358da90ead5496cb0f0baefa98e4"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0920009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0920009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920009.fits.gz"
+      ],
+      "sha256": "af9c3ebbaa296a0fa07003cf1ff3e0f01d687a4d135002a8c0da3a8b5c41aeac"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0920021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0920021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920021.fits.gz"
+      ],
+      "sha256": "cb62175499eb2f5273c06562d85cf3d7ce0eb0dcfccd627e596f2409cac74954"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0920033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0920033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920033.fits.gz"
+      ],
+      "sha256": "373113ac73d4407c616a7c4649f6f21bc9ebd1956963e9bfc016222faad2d380"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0920044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0920044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920044.fits.gz"
+      ],
+      "sha256": "91f8b2825e513f0c384bae8dca0d5c61cdba2e688cee6d129423059ab96e44c6"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-j0920056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-j0920056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ji0920056.fits.gz"
+      ],
+      "sha256": "babaa907e94e83a8cb6085835713dabf4a4ba841ed40788f2ae37a36e023bc00"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0810221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0810221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810221.fits.gz"
+      ],
+      "sha256": "63cb5530f65d6745d651653d3a0bb3daddae43bdeb02175e11be4dfa3738aebc"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0810233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0810233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810233.fits.gz"
+      ],
+      "sha256": "f45e3cd147e6e1e7458d8edf3aad3b04372cfea31a304bbadabdc5b0f985a96a"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0810245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0810245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810245.fits.gz"
+      ],
+      "sha256": "67084025a767bd5e7427262560cc34249e1e66c60cc8157ae7fa8d5c0201e737"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0810257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0810257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810257.fits.gz"
+      ],
+      "sha256": "4374394636fe24022abbb8394aa7c485caeea716db063f4cbefb689855e693af"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0810267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0810267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s081/image/ki0810267.fits.gz"
+      ],
+      "sha256": "9002702617e6bc52297fdf00bdf024b4b1ab6795babc5e0e6fbbc5ca9c437638"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0820009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0820009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820009.fits.gz"
+      ],
+      "sha256": "dabc7375547969862a6a93feede6a36b3d8bc96abdfc4fe864e1264f0f90ba63"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0820021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0820021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820021.fits.gz"
+      ],
+      "sha256": "6abb1f7dbe0977c8886dc6e867ba46ee90bdae3a52999c82c3c61e12662ee979"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0820033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0820033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820033.fits.gz"
+      ],
+      "sha256": "669444d52d8b1e58bb8d40e465c8d6f9325cc71605303ce77e617a94ce44a6ad"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0820044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0820044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820044.fits.gz"
+      ],
+      "sha256": "a8afb052c53bcc8bc1df5f044880fa09ed9603df5a319351190551420d6d3a72"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0820056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0820056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s082/image/ki0820056.fits.gz"
+      ],
+      "sha256": "357daa9c35fab5cc85413172f5dae7f3ea11bbbc6f498704bf9d76b22fddace0"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0830221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0830221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830221.fits.gz"
+      ],
+      "sha256": "de5c07e98028b9c6c72df9f4ccbf98059d31a4b21b729a3907aca36ed116d3eb"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0830233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0830233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830233.fits.gz"
+      ],
+      "sha256": "f7bddd653f9b82cf06e9ccabd0e10508c310c6167c299849acd19a05ac32f2d2"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0830245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0830245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830245.fits.gz"
+      ],
+      "sha256": "9acc26fe6cd6e4f3e0b3d652dfcceb9fa68215afd8640f2e49fd7650eca43544"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0830257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0830257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830257.fits.gz"
+      ],
+      "sha256": "b13460d4814af4ec61f898a48fafef501fea12d07a3f5756cded2c0518db174c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0830267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0830267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s083/image/ki0830267.fits.gz"
+      ],
+      "sha256": "43ab2365249a2993980789f91eaf6b5199980ceb9804d4067168cedb1324c423"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0840009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0840009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840009.fits.gz"
+      ],
+      "sha256": "d5d70ddfad6452406aad77c84cb939cafa97de014b8301e4d2d9d54982c98a8c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0840021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0840021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840021.fits.gz"
+      ],
+      "sha256": "f0e89d9c04a0234b543f862cd354993167dab50a00008d49354086a37c6a3700"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0840033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0840033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840033.fits.gz"
+      ],
+      "sha256": "67970dd4fa27fdbf2d7d34ff32aed5a36c5ab7a7a36806dd42ebebb422863d31"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0840044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0840044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840044.fits.gz"
+      ],
+      "sha256": "07c9f6d828f9142004ca3a54aaf35be1a876def2c9ff2588fdb48560551df983"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0840056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0840056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s084/image/ki0840056.fits.gz"
+      ],
+      "sha256": "2a111557e46e459e8b613e257d6b35003fe9ee75e0ee9d792f9eaf6a88232ab1"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910221.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0910221.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0910221.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910221.fits.gz"
+      ],
+      "sha256": "9bda6bdfde75d8d885982b3fd454bc729f999d9fa791ef2275746ee22c8b80b1"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910233.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0910233.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0910233.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910233.fits.gz"
+      ],
+      "sha256": "d4dfb6fa8ec80696c3a9b8ed569dda25b69ea49f8801582867aa491b90a55bb2"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910245.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0910245.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0910245.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910245.fits.gz"
+      ],
+      "sha256": "f0e241a99fba19c1b4d61fba650aa8a54e92f4a2a52cd9c867e37d6ace157aaa"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910257.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0910257.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0910257.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910257.fits.gz"
+      ],
+      "sha256": "5b6b17d474f0912656dbf4b554db95bba2e756d50ae3e9c1c5b284b86c99453c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910267.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0910267.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0910267.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s091/image/ki0910267.fits.gz"
+      ],
+      "sha256": "ed68c0bddb30f903dfa2c8652ad832d3e7238101596dff687bcb0f48e9b3b985"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920009.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0920009.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0920009.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920009.fits.gz"
+      ],
+      "sha256": "3143395edcb4c53421fafb3b18e74085d5273cc7469db4a2bdfcb43e1fb8636e"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920021.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0920021.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0920021.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920021.fits.gz"
+      ],
+      "sha256": "65849f6609af98057415243c83463638c17759d668b73b89717ca5387acd6a19"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920033.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0920033.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0920033.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920033.fits.gz"
+      ],
+      "sha256": "697568e2fbf214d55cd151889a675aaf7dad5f5f8f95629a769b2650072f8fcc"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920044.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0920044.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0920044.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920044.fits.gz"
+      ],
+      "sha256": "44963bd2d3e7268967bebc4b1261d7c0e41dd33a1256cc744bf2542d9fe0373c"
+    },
+    {
+      "@id": "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920056.fits.gz",
+      "@type": "File",
+      "localPath": "2mass-atlas-990417s-k0920056.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/rho-oph-2mass-0.1deg/2mass-atlas-990417s-k0920056.fits",
+        "https://irsa.ipac.caltech.edu/ibe/data/twomass/allsky/allsky/990417s/s092/image/ki0920056.fits.gz"
+      ],
+      "sha256": "31d1e225fbdef8635e02acd84547945416c49409018a8b07d243f8eb1a7e1d67"
+    },
+    {
+      "@id": "3-corrected.tbl",
+      "@type": "File",
+      "sha256": "f4f66de81a58a78955b3a3e121c570190dbc2000d6b45aff51b9f3afed66f162"
+    },
+    {
+      "@id": "3-projected.tbl",
+      "@type": "File",
+      "sha256": "45cbb9c4bdef7449fc1c8b996d71cbb5b1c1546619f201a8c863329e9ab767db"
+    },
+    {
+      "@id": "3-stat.tbl",
+      "@type": "File",
+      "sha256": "9ca301b38dfa2c140d55fa60d4dc280d331cb78adcb76d08d7c0d21cb3445bc0"
+    },
+    {
+      "@id": "region-oversized.hdr",
+      "@type": "File",
+      "sha256": "4cd56768c3ae74134e0be505cb5f376269474ff901f62604098dd2039d3b6cf5"
+    },
+    {
+      "@id": "region-projection.hdr",
+      "@type": "File",
+      "sha256": "7f176c81a63ab425693132c4e9fa9b59c031024ff7fd361b10ae955185146f9b"
+    },
+    {
+      "@id": "region.hdr",
+      "@type": "File",
+      "sha256": "bd2dbc23933b332b151d6cfe13a3589feba3b87212fd2e23c9494c5e3512e926"
+    }
+  ]
+}

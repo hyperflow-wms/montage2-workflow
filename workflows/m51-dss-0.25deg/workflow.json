@@ -1,0 +1,2093 @@
+{
+    "ins": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        11,
+        14,
+        21,
+        23,
+        33,
+        35,
+        39,
+        42,
+        45,
+        48,
+        57,
+        59,
+        69,
+        74,
+        77,
+        80,
+        83,
+        92,
+        94,
+        104
+    ],
+    "name": "montage2",
+    "outs": [
+        37,
+        38,
+        72,
+        73,
+        107,
+        108,
+        109
+    ],
+    "processes": [
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_blue_001_001.fits",
+                        "pposs2ukstu_blue_001_001.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                0,
+                1
+            ],
+            "name": "mProject",
+            "outs": [
+                2,
+                3
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_blue_001_002.fits",
+                        "pposs2ukstu_blue_001_002.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                4,
+                5
+            ],
+            "name": "mProject",
+            "outs": [
+                6,
+                7
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_blue_002_001.fits",
+                        "pposs2ukstu_blue_002_001.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                5,
+                8
+            ],
+            "name": "mProject",
+            "outs": [
+                9,
+                10
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_blue_002_002.fits",
+                        "pposs2ukstu_blue_002_002.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                5,
+                11
+            ],
+            "name": "mProject",
+            "outs": [
+                12,
+                13
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "1-fit.000000.000001.txt",
+                        "pposs2ukstu_blue_001_001.fits",
+                        "pposs2ukstu_blue_001_002.fits",
+                        "1-diff.000000.000001.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                6,
+                14,
+                7,
+                2,
+                3
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                15
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "1-fit.000000.000002.txt",
+                        "pposs2ukstu_blue_001_001.fits",
+                        "pposs2ukstu_blue_002_001.fits",
+                        "1-diff.000000.000002.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                10,
+                14,
+                9,
+                2,
+                3
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                16
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "1-fit.000000.000003.txt",
+                        "pposs2ukstu_blue_001_001.fits",
+                        "pposs2ukstu_blue_002_002.fits",
+                        "1-diff.000000.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                14,
+                13,
+                12,
+                2,
+                3
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                17
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "1-fit.000001.000002.txt",
+                        "pposs2ukstu_blue_001_002.fits",
+                        "pposs2ukstu_blue_002_001.fits",
+                        "1-diff.000001.000002.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                10,
+                6,
+                14,
+                9,
+                7
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                18
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "1-fit.000001.000003.txt",
+                        "pposs2ukstu_blue_001_002.fits",
+                        "pposs2ukstu_blue_002_002.fits",
+                        "1-diff.000001.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                6,
+                14,
+                13,
+                12,
+                7
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                19
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "1-fit.000002.000003.txt",
+                        "pposs2ukstu_blue_002_001.fits",
+                        "pposs2ukstu_blue_002_002.fits",
+                        "1-diff.000002.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                10,
+                14,
+                13,
+                12,
+                9
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                20
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "1-stat.tbl",
+                        "1-fits.tbl",
+                        "."
+                    ],
+                    "executable": "mConcatFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                19,
+                20,
+                15,
+                21,
+                17,
+                18,
+                16
+            ],
+            "name": "mConcatFit",
+            "outs": [
+                22
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-i",
+                        "100000",
+                        "1-projected.tbl",
+                        "1-fits.tbl",
+                        "1-corrections.tbl"
+                    ],
+                    "executable": "mBgModel"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                23,
+                22
+            ],
+            "name": "mBgModel",
+            "outs": [
+                24
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_blue_001_001.fits",
+                        "cposs2ukstu_blue_001_001.fits",
+                        "1-projected.tbl",
+                        "1-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                2,
+                24,
+                23,
+                3
+            ],
+            "name": "mBackground",
+            "outs": [
+                25,
+                26
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_blue_001_002.fits",
+                        "cposs2ukstu_blue_001_002.fits",
+                        "1-projected.tbl",
+                        "1-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                6,
+                24,
+                7,
+                23
+            ],
+            "name": "mBackground",
+            "outs": [
+                27,
+                28
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_blue_002_001.fits",
+                        "cposs2ukstu_blue_002_001.fits",
+                        "1-projected.tbl",
+                        "1-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                10,
+                9,
+                24,
+                23
+            ],
+            "name": "mBackground",
+            "outs": [
+                29,
+                30
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_blue_002_002.fits",
+                        "cposs2ukstu_blue_002_002.fits",
+                        "1-projected.tbl",
+                        "1-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                13,
+                12,
+                24,
+                23
+            ],
+            "name": "mBackground",
+            "outs": [
+                31,
+                32
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "1-corrected.tbl",
+                        ".",
+                        "1-updated-corrected.tbl"
+                    ],
+                    "executable": "mImgtbl"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                25,
+                32,
+                27,
+                33,
+                29
+            ],
+            "name": "mImgtbl",
+            "outs": [
+                34
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-e",
+                        "1-updated-corrected.tbl",
+                        "region.hdr",
+                        "1-mosaic.fits"
+                    ],
+                    "executable": "mAdd"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                31,
+                25,
+                32,
+                27,
+                28,
+                34,
+                29,
+                35,
+                30,
+                26
+            ],
+            "name": "mAdd",
+            "outs": [
+                36,
+                37
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-ct",
+                        "0",
+                        "-gray",
+                        "1-mosaic.fits",
+                        "0s",
+                        "99.999%",
+                        "gaussian",
+                        "-jpeg",
+                        "1-mosaic.jpg"
+                    ],
+                    "executable": "mViewer"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                36
+            ],
+            "name": "mViewer",
+            "outs": [
+                38
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_red_001_001.fits",
+                        "pposs2ukstu_red_001_001.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                5,
+                39
+            ],
+            "name": "mProject",
+            "outs": [
+                40,
+                41
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_red_001_002.fits",
+                        "pposs2ukstu_red_001_002.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                42,
+                5
+            ],
+            "name": "mProject",
+            "outs": [
+                43,
+                44
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_red_002_001.fits",
+                        "pposs2ukstu_red_002_001.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                45,
+                5
+            ],
+            "name": "mProject",
+            "outs": [
+                46,
+                47
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_red_002_002.fits",
+                        "pposs2ukstu_red_002_002.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                48,
+                5
+            ],
+            "name": "mProject",
+            "outs": [
+                49,
+                50
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "2-fit.000000.000001.txt",
+                        "pposs2ukstu_red_001_001.fits",
+                        "pposs2ukstu_red_001_002.fits",
+                        "2-diff.000000.000001.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                43,
+                14,
+                40,
+                44,
+                41
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                51
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "2-fit.000000.000002.txt",
+                        "pposs2ukstu_red_001_001.fits",
+                        "pposs2ukstu_red_002_001.fits",
+                        "2-diff.000000.000002.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                46,
+                14,
+                47,
+                40,
+                41
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                52
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "2-fit.000000.000003.txt",
+                        "pposs2ukstu_red_001_001.fits",
+                        "pposs2ukstu_red_002_002.fits",
+                        "2-diff.000000.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                49,
+                14,
+                50,
+                40,
+                41
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                53
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "2-fit.000001.000002.txt",
+                        "pposs2ukstu_red_001_002.fits",
+                        "pposs2ukstu_red_002_001.fits",
+                        "2-diff.000001.000002.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                46,
+                43,
+                14,
+                47,
+                44
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                54
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "2-fit.000001.000003.txt",
+                        "pposs2ukstu_red_001_002.fits",
+                        "pposs2ukstu_red_002_002.fits",
+                        "2-diff.000001.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                49,
+                43,
+                14,
+                50,
+                44
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                55
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "2-fit.000002.000003.txt",
+                        "pposs2ukstu_red_002_001.fits",
+                        "pposs2ukstu_red_002_002.fits",
+                        "2-diff.000002.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                46,
+                49,
+                14,
+                47,
+                50
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                56
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "2-stat.tbl",
+                        "2-fits.tbl",
+                        "."
+                    ],
+                    "executable": "mConcatFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                53,
+                51,
+                56,
+                52,
+                57,
+                55,
+                54
+            ],
+            "name": "mConcatFit",
+            "outs": [
+                58
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-i",
+                        "100000",
+                        "2-projected.tbl",
+                        "2-fits.tbl",
+                        "2-corrections.tbl"
+                    ],
+                    "executable": "mBgModel"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                58,
+                59
+            ],
+            "name": "mBgModel",
+            "outs": [
+                60
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_red_001_001.fits",
+                        "cposs2ukstu_red_001_001.fits",
+                        "2-projected.tbl",
+                        "2-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                60,
+                40,
+                41,
+                59
+            ],
+            "name": "mBackground",
+            "outs": [
+                61,
+                62
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_red_001_002.fits",
+                        "cposs2ukstu_red_001_002.fits",
+                        "2-projected.tbl",
+                        "2-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                43,
+                60,
+                44,
+                59
+            ],
+            "name": "mBackground",
+            "outs": [
+                63,
+                64
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_red_002_001.fits",
+                        "cposs2ukstu_red_002_001.fits",
+                        "2-projected.tbl",
+                        "2-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                46,
+                60,
+                47,
+                59
+            ],
+            "name": "mBackground",
+            "outs": [
+                65,
+                66
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_red_002_002.fits",
+                        "cposs2ukstu_red_002_002.fits",
+                        "2-projected.tbl",
+                        "2-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                49,
+                60,
+                50,
+                59
+            ],
+            "name": "mBackground",
+            "outs": [
+                67,
+                68
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "2-corrected.tbl",
+                        ".",
+                        "2-updated-corrected.tbl"
+                    ],
+                    "executable": "mImgtbl"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                65,
+                63,
+                67,
+                62,
+                69
+            ],
+            "name": "mImgtbl",
+            "outs": [
+                70
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-e",
+                        "2-updated-corrected.tbl",
+                        "region.hdr",
+                        "2-mosaic.fits"
+                    ],
+                    "executable": "mAdd"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                68,
+                70,
+                65,
+                63,
+                67,
+                61,
+                35,
+                64,
+                66,
+                62
+            ],
+            "name": "mAdd",
+            "outs": [
+                71,
+                72
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-ct",
+                        "0",
+                        "-gray",
+                        "2-mosaic.fits",
+                        "0s",
+                        "99.999%",
+                        "gaussian",
+                        "-jpeg",
+                        "2-mosaic.jpg"
+                    ],
+                    "executable": "mViewer"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                71
+            ],
+            "name": "mViewer",
+            "outs": [
+                73
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_ir_001_001.fits",
+                        "pposs2ukstu_ir_001_001.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                74,
+                5
+            ],
+            "name": "mProject",
+            "outs": [
+                75,
+                76
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_ir_001_002.fits",
+                        "pposs2ukstu_ir_001_002.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                77,
+                5
+            ],
+            "name": "mProject",
+            "outs": [
+                78,
+                79
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_ir_002_001.fits",
+                        "pposs2ukstu_ir_002_001.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                5,
+                80
+            ],
+            "name": "mProject",
+            "outs": [
+                81,
+                82
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "poss2ukstu_ir_002_002.fits",
+                        "pposs2ukstu_ir_002_002.fits",
+                        "region-projection.hdr"
+                    ],
+                    "executable": "mProject"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                5,
+                83
+            ],
+            "name": "mProject",
+            "outs": [
+                84,
+                85
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "3-fit.000000.000001.txt",
+                        "pposs2ukstu_ir_001_001.fits",
+                        "pposs2ukstu_ir_001_002.fits",
+                        "3-diff.000000.000001.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                14,
+                75,
+                76,
+                79,
+                78
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                86
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "3-fit.000000.000002.txt",
+                        "pposs2ukstu_ir_001_001.fits",
+                        "pposs2ukstu_ir_002_001.fits",
+                        "3-diff.000000.000002.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                14,
+                75,
+                76,
+                82,
+                81
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                87
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "3-fit.000000.000003.txt",
+                        "pposs2ukstu_ir_001_001.fits",
+                        "pposs2ukstu_ir_002_002.fits",
+                        "3-diff.000000.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                84,
+                75,
+                14,
+                76,
+                85
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                88
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "3-fit.000001.000002.txt",
+                        "pposs2ukstu_ir_001_002.fits",
+                        "pposs2ukstu_ir_002_001.fits",
+                        "3-diff.000001.000002.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                14,
+                79,
+                82,
+                81,
+                78
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                89
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "3-fit.000001.000003.txt",
+                        "pposs2ukstu_ir_001_002.fits",
+                        "pposs2ukstu_ir_002_002.fits",
+                        "3-diff.000001.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                84,
+                14,
+                79,
+                85,
+                78
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                90
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-d",
+                        "-n",
+                        "-s",
+                        "3-fit.000002.000003.txt",
+                        "pposs2ukstu_ir_002_001.fits",
+                        "pposs2ukstu_ir_002_002.fits",
+                        "3-diff.000002.000003.fits",
+                        "region-oversized.hdr"
+                    ],
+                    "executable": "mDiffFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                84,
+                14,
+                82,
+                81,
+                85
+            ],
+            "name": "mDiffFit",
+            "outs": [
+                91
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "3-stat.tbl",
+                        "3-fits.tbl",
+                        "."
+                    ],
+                    "executable": "mConcatFit"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                91,
+                86,
+                88,
+                89,
+                87,
+                90,
+                92
+            ],
+            "name": "mConcatFit",
+            "outs": [
+                93
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-i",
+                        "100000",
+                        "3-projected.tbl",
+                        "3-fits.tbl",
+                        "3-corrections.tbl"
+                    ],
+                    "executable": "mBgModel"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                93,
+                94
+            ],
+            "name": "mBgModel",
+            "outs": [
+                95
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_ir_001_001.fits",
+                        "cposs2ukstu_ir_001_001.fits",
+                        "3-projected.tbl",
+                        "3-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                95,
+                75,
+                76,
+                94
+            ],
+            "name": "mBackground",
+            "outs": [
+                96,
+                97
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_ir_001_002.fits",
+                        "cposs2ukstu_ir_001_002.fits",
+                        "3-projected.tbl",
+                        "3-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                95,
+                79,
+                94,
+                78
+            ],
+            "name": "mBackground",
+            "outs": [
+                98,
+                99
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_ir_002_001.fits",
+                        "cposs2ukstu_ir_002_001.fits",
+                        "3-projected.tbl",
+                        "3-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                95,
+                82,
+                94,
+                81
+            ],
+            "name": "mBackground",
+            "outs": [
+                100,
+                101
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "pposs2ukstu_ir_002_002.fits",
+                        "cposs2ukstu_ir_002_002.fits",
+                        "3-projected.tbl",
+                        "3-corrections.tbl"
+                    ],
+                    "executable": "mBackground"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                95,
+                84,
+                94,
+                85
+            ],
+            "name": "mBackground",
+            "outs": [
+                102,
+                103
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-t",
+                        "3-corrected.tbl",
+                        ".",
+                        "3-updated-corrected.tbl"
+                    ],
+                    "executable": "mImgtbl"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                98,
+                104,
+                101,
+                103,
+                97
+            ],
+            "name": "mImgtbl",
+            "outs": [
+                105
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-e",
+                        "3-updated-corrected.tbl",
+                        "region.hdr",
+                        "3-mosaic.fits"
+                    ],
+                    "executable": "mAdd"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                98,
+                100,
+                103,
+                102,
+                96,
+                99,
+                105,
+                35,
+                101,
+                97
+            ],
+            "name": "mAdd",
+            "outs": [
+                106,
+                107
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-ct",
+                        "0",
+                        "-gray",
+                        "3-mosaic.fits",
+                        "0s",
+                        "99.999%",
+                        "gaussian",
+                        "-jpeg",
+                        "3-mosaic.jpg"
+                    ],
+                    "executable": "mViewer"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                106
+            ],
+            "name": "mViewer",
+            "outs": [
+                108
+            ],
+            "type": "dataflow"
+        },
+        {
+            "config": {
+                "executor": {
+                    "args": [
+                        "-red",
+                        "3-mosaic.fits",
+                        "-1s",
+                        "99.999%",
+                        "gaussian-log",
+                        "-green",
+                        "2-mosaic.fits",
+                        "-1s",
+                        "99.999%",
+                        "gaussian-log",
+                        "-blue",
+                        "1-mosaic.fits",
+                        "-1s",
+                        "99.999%",
+                        "gaussian-log",
+                        "-jpeg",
+                        "mosaic-color.jpg"
+                    ],
+                    "executable": "mViewer"
+                }
+            },
+            "firingLimit": 1,
+            "function": "{{function}}",
+            "ins": [
+                36,
+                71,
+                106
+            ],
+            "name": "mViewer",
+            "outs": [
+                109
+            ],
+            "type": "dataflow"
+        }
+    ],
+    "signals": [
+        {
+            "data": [
+                {}
+            ],
+            "name": "region-projection.hdr"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_blue_001_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_001_001_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_001_001.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_blue_001_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "region-projection.hdr"
+        },
+        {
+            "name": "pposs2ukstu_blue_001_002_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_001_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_blue_002_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_002_001_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_002_001.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_blue_002_002.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_002_002_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_blue_002_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "region-oversized.hdr"
+        },
+        {
+            "name": "1-fit.000000.000001.txt"
+        },
+        {
+            "name": "1-fit.000000.000002.txt"
+        },
+        {
+            "name": "1-fit.000000.000003.txt"
+        },
+        {
+            "name": "1-fit.000001.000002.txt"
+        },
+        {
+            "name": "1-fit.000001.000003.txt"
+        },
+        {
+            "name": "1-fit.000002.000003.txt"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "1-stat.tbl"
+        },
+        {
+            "name": "1-fits.tbl"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "1-projected.tbl"
+        },
+        {
+            "name": "1-corrections.tbl"
+        },
+        {
+            "name": "cposs2ukstu_blue_001_001.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_001_001_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_001_002.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_001_002_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_002_001.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_002_001_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_002_002_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_blue_002_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "1-corrected.tbl"
+        },
+        {
+            "name": "1-updated-corrected.tbl"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "region.hdr"
+        },
+        {
+            "name": "1-mosaic.fits"
+        },
+        {
+            "name": "1-mosaic_area.fits"
+        },
+        {
+            "name": "1-mosaic.jpg"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_red_001_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_001_001_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_001_001.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_red_001_002.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_001_002_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_001_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_red_002_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_002_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_002_001_area.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_red_002_002.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_002_002_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_red_002_002.fits"
+        },
+        {
+            "name": "2-fit.000000.000001.txt"
+        },
+        {
+            "name": "2-fit.000000.000002.txt"
+        },
+        {
+            "name": "2-fit.000000.000003.txt"
+        },
+        {
+            "name": "2-fit.000001.000002.txt"
+        },
+        {
+            "name": "2-fit.000001.000003.txt"
+        },
+        {
+            "name": "2-fit.000002.000003.txt"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "2-stat.tbl"
+        },
+        {
+            "name": "2-fits.tbl"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "2-projected.tbl"
+        },
+        {
+            "name": "2-corrections.tbl"
+        },
+        {
+            "name": "cposs2ukstu_red_001_001_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_001_001.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_001_002.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_001_002_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_002_001.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_002_001_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_002_002.fits"
+        },
+        {
+            "name": "cposs2ukstu_red_002_002_area.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "2-corrected.tbl"
+        },
+        {
+            "name": "2-updated-corrected.tbl"
+        },
+        {
+            "name": "2-mosaic.fits"
+        },
+        {
+            "name": "2-mosaic_area.fits"
+        },
+        {
+            "name": "2-mosaic.jpg"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_ir_001_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_001_001_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_001_001.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_ir_001_002.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_001_002_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_001_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_ir_002_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_002_001.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_002_001_area.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "poss2ukstu_ir_002_002.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_002_002_area.fits"
+        },
+        {
+            "name": "pposs2ukstu_ir_002_002.fits"
+        },
+        {
+            "name": "3-fit.000000.000001.txt"
+        },
+        {
+            "name": "3-fit.000000.000002.txt"
+        },
+        {
+            "name": "3-fit.000000.000003.txt"
+        },
+        {
+            "name": "3-fit.000001.000002.txt"
+        },
+        {
+            "name": "3-fit.000001.000003.txt"
+        },
+        {
+            "name": "3-fit.000002.000003.txt"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "3-stat.tbl"
+        },
+        {
+            "name": "3-fits.tbl"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "3-projected.tbl"
+        },
+        {
+            "name": "3-corrections.tbl"
+        },
+        {
+            "name": "cposs2ukstu_ir_001_001_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_001_001.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_001_002.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_001_002_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_002_001_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_002_001.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_002_002_area.fits"
+        },
+        {
+            "name": "cposs2ukstu_ir_002_002.fits"
+        },
+        {
+            "data": [
+                {}
+            ],
+            "name": "3-corrected.tbl"
+        },
+        {
+            "name": "3-updated-corrected.tbl"
+        },
+        {
+            "name": "3-mosaic.fits"
+        },
+        {
+            "name": "3-mosaic_area.fits"
+        },
+        {
+            "name": "3-mosaic.jpg"
+        },
+        {
+            "name": "mosaic-color.jpg"
+        }
+    ],
+    "size": "0.25",
+    "version": "1.0.0"
+}

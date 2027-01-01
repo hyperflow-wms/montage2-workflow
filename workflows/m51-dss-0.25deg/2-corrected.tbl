@@ -1,0 +1,7 @@
+\datatype=fitshdr
+| cntr|  ctype1|  ctype2|naxis1|naxis2|    crval1|    crval2|    crpix1|    crpix2|     cdelt1|     cdelt2|  crota2|equinox|                            file|
+|  int|    char|    char|   int|   int|    double|    double|    double|    double|     double|     double|  double|    int|                            char|
+     0 RA---TAN DEC--TAN   1281   1281 202.470000  47.200000     526.03     526.02 -0.00055556  0.00055556  0.00000    2000 cposs2ukstu_red_001_001.fits
+     1 RA---TAN DEC--TAN   1280    602 202.470000  47.200000     525.24    -373.94 -0.00055556  0.00055556  0.00000    2000 cposs2ukstu_red_001_002.fits
+     2 RA---TAN DEC--TAN    608   1286 202.470000  47.200000    -367.95     532.02 -0.00055556  0.00055556  0.00000    2000 cposs2ukstu_red_002_001.fits
+     3 RA---TAN DEC--TAN    600    608 202.470000  47.200000    -375.07    -367.84 -0.00055556  0.00055556  0.00000    2000 cposs2ukstu_red_002_002.fits

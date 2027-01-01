@@ -1,0 +1,316 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.3/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "Montage workflow: DSS, 0.25 degrees around 202.47 47.2",
+      "description": "A Montage workflow of 58 tasks for HyperFlow. It makes a mosaic of the sky around 202.47 47.2 (right ascension and declination in degrees, J2000) in the bands dss DSS2B, dss DSS2R, dss DSS2IR, 0.25 degrees wide, 2 arcsec per pixel. To fetch its images with hflow fetch, you need a HyperFlow version newer than 1.13.0. Made with hyperflowwms/montage2-generator:v1.3.0-19-g9687e33 and the command: generate-workflow --center '202.47 47.2' --degrees 0.25 --pixel 2 --band dss:DSS2B:blue --band dss:DSS2R:green --band dss:DSS2IR:red",
+      "datePublished": "2027-01-01",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "creditText": "The Digitized Sky Survey was produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, NASA, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The compressed files of the \"Palomar Observatory - Space Telescope Science Institute Digital Sky Survey\" of the northern sky, based on scans of the Second Palomar Sky Survey are copyright (c) 1993-2003 by the California Institute of Technology and are distributed herein by agreement.",
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1"
+        }
+      ],
+      "mainEntity": {
+        "@id": "workflow.json"
+      },
+      "hasPart": [
+        {
+          "@id": "workflow.json"
+        },
+        {
+          "@id": "1-corrected.tbl"
+        },
+        {
+          "@id": "1-projected.tbl"
+        },
+        {
+          "@id": "1-stat.tbl"
+        },
+        {
+          "@id": "2-corrected.tbl"
+        },
+        {
+          "@id": "2-projected.tbl"
+        },
+        {
+          "@id": "2-stat.tbl"
+        },
+        {
+          "@id": "3-corrected.tbl"
+        },
+        {
+          "@id": "3-projected.tbl"
+        },
+        {
+          "@id": "3-stat.tbl"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+        },
+        {
+          "@id": "region-oversized.hdr"
+        },
+        {
+          "@id": "region-projection.hdr"
+        },
+        {
+          "@id": "region.hdr"
+        }
+      ]
+    },
+    {
+      "@id": "workflow.json",
+      "@type": [
+        "File",
+        "SoftwareSourceCode",
+        "ComputationalWorkflow"
+      ],
+      "name": "Montage workflow: DSS, 0.25 degrees around 202.47 47.2",
+      "encodingFormat": "application/json",
+      "programmingLanguage": {
+        "@id": "#hyperflow"
+      },
+      "runtimePlatform": "hyperflowwms/montage-worker:6.0-je1.4.3",
+      "sha256": "b88c8057e33cd17f7c540490ee27c145de122ff619be9bc50d2c206f45255fe8"
+    },
+    {
+      "@id": "#hyperflow",
+      "@type": "ComputerLanguage",
+      "name": "HyperFlow",
+      "version": "1.12.0",
+      "url": "https://github.com/hyperflow-wms/hyperflow"
+    },
+    {
+      "@id": "https://w3id.org/workflowhub/workflow-ro-crate/1.1",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "Workflow RO-Crate",
+      "version": "1.1"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "@type": "CreativeWork",
+      "name": "CC BY-NC-SA 4.0",
+      "description": "No commercial use. The archive states this licence for the DSS images at https://archive.stsci.edu/dss/copyright.html"
+    },
+    {
+      "@id": "1-corrected.tbl",
+      "@type": "File",
+      "sha256": "07304aa4a3e755eccba0269d7453fec9915f08400cd014238208b3a59070cc23"
+    },
+    {
+      "@id": "1-projected.tbl",
+      "@type": "File",
+      "sha256": "f52fae3d0cfce92dab5372007234a43d3a4b1da0e05ae61cb1e99b4e70d97a5c"
+    },
+    {
+      "@id": "1-stat.tbl",
+      "@type": "File",
+      "sha256": "44988775470cc1e071c43e89c8b35a1bd33ce6da2e73fff9d2ae4e05c9d7c7f5"
+    },
+    {
+      "@id": "2-corrected.tbl",
+      "@type": "File",
+      "sha256": "32cd485cc32c1f6ed550750f749f4ec2c90470fb20d26afa0490f11dda520ade"
+    },
+    {
+      "@id": "2-projected.tbl",
+      "@type": "File",
+      "sha256": "5d26d1f436a15884a5ad313655eb7a66133ea555cacaade5412faad085c50cb8"
+    },
+    {
+      "@id": "2-stat.tbl",
+      "@type": "File",
+      "sha256": "532fea85c9e6395b22527c47a09b40e841bec1052ff8f26e76d7771f3e80b01d"
+    },
+    {
+      "@id": "3-corrected.tbl",
+      "@type": "File",
+      "sha256": "b5775bb4f79b54042e2594c45c1a8158226bf71b303d276fe8a0e27459ed447c"
+    },
+    {
+      "@id": "3-projected.tbl",
+      "@type": "File",
+      "sha256": "9a24584ca4e37c02a9f0e0faac95599fb32c1c85a3648589bcc0ad7234fa8da4"
+    },
+    {
+      "@id": "3-stat.tbl",
+      "@type": "File",
+      "sha256": "f93c5c7acdebbf330a925826e09d68db4a5e20ed6ecc667503ddfd535b2cdc32"
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_blue_001_001.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_blue_001_001.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_blue_001_002.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_blue_001_002.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_blue_002_001.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_blue_002_001.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_blue_002_002.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_blue_002_002.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_blue&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_ir_001_001.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_ir_001_001.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_ir_001_002.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_ir_001_002.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_ir_002_001.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_ir_002_001.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_ir_002_002.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_ir_002_002.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_ir&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_red_001_001.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_red_001_001.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=202.376470&d=47.263434&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_red_001_002.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_red_001_002.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=202.375579&d=47.763415&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_red_002_001.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_red_002_001.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=201.639748&d=47.260474&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz",
+      "@type": "File",
+      "localPath": "poss2ukstu_red_002_002.fits",
+      "contentUrl": [
+        "https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/m51-dss-0.25deg/poss2ukstu_red_002_002.fits",
+        "http://archive.stsci.edu/cgi-bin/dss_search?v=poss2ukstu_red&r=201.631841&d=47.760403&e=J2000&w=42.60&h=42.60&f=fits&c=gz"
+      ]
+    },
+    {
+      "@id": "region-oversized.hdr",
+      "@type": "File",
+      "sha256": "1ee334c3ce36807dfe14167e865d2e336afcc0957e3ec6fd2ec41d12f30bf178"
+    },
+    {
+      "@id": "region-projection.hdr",
+      "@type": "File",
+      "sha256": "6bbe2c49c66f915e82fb6fc1f3868df3771cded2f62a85aff670215cfc5fee3e"
+    },
+    {
+      "@id": "region.hdr",
+      "@type": "File",
+      "sha256": "97b8e85494b54e0edc1e791752a33eead77568195abb8a33db332e698c520b7e"
+    }
+  ]
+}
