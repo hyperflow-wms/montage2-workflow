@@ -68,6 +68,7 @@ description = (
     f"A Montage workflow of {len(workflow['processes']):,} tasks for HyperFlow. It makes a mosaic of the sky around "
     f"{args.center} (right ascension and declination in degrees, J2000) in the bands "
     f"{', '.join(' '.join(band[:2]) for band in bands)}, {args.degrees} degrees wide, {args.pixel} arcsec per pixel. "
+    "To fetch its images with hflow fetch, you need a HyperFlow version newer than 1.13.0. "
     "Made with hyperflowwms/montage2-generator" + (f":{version}" if version else " (version not known)")
     + f" and the command: generate-workflow {shlex.join(sys.argv[1:])}")
 

@@ -110,7 +110,8 @@ class DescribeWorkflowTest(PackageTest):
         self.assertEqual(root["mainEntity"], {"@id": "workflow.json"})
         self.assertIn(root["datePublished"], [before, after])
         self.assertNotIn("identifier", root)
-        for text in "1,200 tasks", "around 246.8 -24.5 ", "bands 2mass j, 2mass h,", "0.1 degrees", "1 arcsec":
+        for text in ("1,200 tasks", "around 246.8 -24.5 ", "bands 2mass j, 2mass h,", "0.1 degrees", "1 arcsec",
+                     "a HyperFlow version newer than 1.13.0"):
             self.assertIn(text, root["description"])
         self.assertTrue(root["description"].endswith(
             " generate-workflow --center '246.8 -24.5' --degrees 0.1 --tc-target regular"
