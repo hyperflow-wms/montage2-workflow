@@ -92,6 +92,35 @@ The script saves the images in the current directory. It goes through the whole 
 
 You can run the script again: it keeps the valid files and downloads those that are missing or invalid. An invalid file stays in place, and is reported on every run, until a valid download replaces it.
 
+## Workflow packages
+
+A workflow package is a folder with everything that a workflow needs to run, except for the images:
+
+- `workflow.json`, the workflow graph;
+- the tables and headers that its tasks read;
+- `ro-crate-metadata.json`, the description of the package in the [RO-Crate](https://www.researchobject.org/ro-crate/) format. It names the command and the image that made the workflow, the worker image, and the licence and the credit text of the survey. It lists the input files, and each image with its web address.
+
+Every `data` folder that the generator makes is a package. So you can generate a workflow on a laptop, without its images, and run it on a cluster. Copy the folder there:
+
+```bash
+scp -r data <user>@<cluster>:<folder>
+```
+
+Then fetch the images into the copy, on the cluster:
+
+- `scripts/download_fits_files.sh`, as shown above, reads their addresses from `rc.txt` in the same folder.
+- `hflow fetch <folder>` reads the description. For a folder that holds a package, it needs a HyperFlow version newer than 1.13.0.
+
+### Prepare a ready-made package
+
+A ready-made package is for other people to run. Its images also have a copy in S3, at `https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/<name>/`, where `<name>` is the name of the package folder. `scripts/add-image-copy.py` adds the addresses of this copy and the checksums of the files to the description. It does not copy the images.
+
+1. Copy `workflow.json`, `ro-crate-metadata.json` and the tables and headers that the description lists into a folder with the name of the package. Leave out the other files of `data`: `rc.txt` and `tc.txt` hold paths of your machine.
+2. Run `sha256sum *.fits > sums.txt` in the folder with the images, as they were downloaded. They can be on another machine.
+3. Run `scripts/add-image-copy.py <package folder> sums.txt`.
+
+Each image then has two addresses, first the copy and then the original one. DSS images get no checksum, because the DSS archive writes the date of the request into each file. If a file or a checksum is missing, the script names it and leaves the description as it was. Run the script again after you change a file in the package.
+
 ## Running Workflows
 
 The worker containers are provided to run workflows in a distributed infrastructure, e.g. using the [HyperFlow Kubernetes deployment](https://github.com/hyperflow-wms/hyperflow-k8s-deployment).

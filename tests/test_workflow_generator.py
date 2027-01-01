@@ -462,11 +462,11 @@ END
 
 class GenerateWorkflowTest(unittest.TestCase):
     def test_stops_at_the_step_that_fails(self):
-        for failing in "montage-workflow.py", "hflow-convert-dax", "editWorkflow.py":
+        for failing in "montage-workflow.py", "hflow-convert-dax", "editWorkflow.py", "describe-workflow.py":
             with self.subTest(failing), tempfile.TemporaryDirectory() as folder:
                 os.mkdir(folder + "/data")
                 pathlib.Path(folder, "data", "montage.dax").touch()
-                for step in "montage-workflow.py", "hflow-convert-dax", "editWorkflow.py":
+                for step in "montage-workflow.py", "hflow-convert-dax", "editWorkflow.py", "describe-workflow.py":
                     script = pathlib.Path(folder, step)
                     script.write_text(f"#!/bin/sh\necho graph\necho {step} >&2\n" + "exit 3\n" * (step == failing))
                     script.chmod(0o755)
@@ -563,6 +563,32 @@ class EndToEndTest(unittest.TestCase):
             self.assertEqual(model["config"]["executor"]["args"],
                              ["-i", "100000", *tables, f"{band}-corrections.tbl"])
             self.assertEqual({workflow["signals"][signal]["name"] for signal in model["ins"]}, set(tables))
+
+    def test_describes_the_workflow_as_a_package(self):
+        folder, result = self.generate("dss:DSS2B:blue", "dss:DSS2R:green", "dss:DSS2IR:red")
+
+        self.assertEqual(result.returncode, 0, result.stdout)
+        workflow = json.loads((folder / "data" / "workflow.json").read_text())
+        inputs = {workflow["signals"][signal]["name"] for signal in workflow["ins"]}
+        text = (folder / "data" / "ro-crate-metadata.json").read_text()
+        entries = json.loads(text)["@graph"]
+        files = [entry for entry in entries if "File" in entry["@type"]]
+        self.assertCountEqual([entry.get("localPath", entry["@id"]) for entry in files], ["workflow.json", *inputs])
+        root = next(entry for entry in entries if entry["@id"] == "./")
+        self.assertCountEqual([part["@id"] for part in root["hasPart"]], [entry["@id"] for entry in files])
+        for words in "A Montage workflow of 58 tasks ", " around 57.0 24.0 ", " 10 arcsec per pixel":
+            self.assertIn(words, root["description"])
+
+        # the images have their original addresses, the others are in the folder
+        images = [entry for entry in files if "localPath" in entry]
+        self.assertEqual(len(images), 12)
+        for entry in images:
+            self.assertRegex(entry["@id"], r"^http://archive\.stsci\.edu/cgi-bin/dss_search\?v=poss2ukstu_\w+&r=")
+            self.assertNotIn("sha256", entry)
+        for entry in files:
+            self.assertTrue("localPath" in entry or (folder / "data" / entry["@id"]).is_file(), entry)
+        for path in "file:", str(folder), str(GENERATOR), os.path.dirname(shutil.which("mProject")):
+            self.assertNotIn(path, text)
 
     def test_fails_when_the_list_service_fails(self):
         folder, result = self.generate("dss:DSS2B:blue", "dss:nosuchband:red")
