@@ -15,6 +15,7 @@ montage2-workflow/
 │   ├── montage5-worker/    # Montage 5.0 worker
 │   └── montage6-worker/    # Montage 6.0 worker
 ├── workflow-generator/      # Workflow generation tools
+├── workflows/               # Ready-made workflow packages
 ├── data-container/         # Data container configuration
 ├── scripts/                # Utility scripts
 └── tests/                  # Tests
@@ -113,6 +114,30 @@ Then fetch the images into the copy, on the cluster:
 - `scripts/download_fits_files.sh`, as shown above, reads their addresses from `rc.txt` in the same folder.
 - `hflow fetch <folder>` reads the description. For a folder that holds a package, it needs a HyperFlow version newer than 1.13.0.
 
+### Ready-made packages
+
+The folder `workflows` has three packages, all with three bands:
+
+| Package | Mosaic | Tasks | Images | Disk space for a run |
+|---|---|---|---|---|
+| `m51-dss-0.25deg` | the galaxy M51, 0.25 degrees wide, 2 arcsec per pixel, DSS | 58 | 12 (76 MB) | 0.8 GB |
+| `rho-oph-2mass-0.1deg` | the Rho Ophiuchi region, 0.1 degrees wide, 1 arcsec per pixel, 2MASS | 757 | 150 (220 MB) | 2.9 GB |
+| `rho-oph-2mass-10deg` | the same region, 10 degrees wide, 1 arcsec per pixel, 2MASS | 60,064 | 11,862 (17.7 GB) | 315 GB |
+
+Get one with its images into a new folder:
+
+```bash
+hflow fetch "https://raw.githubusercontent.com/hyperflow-wms/montage2-workflow/<commit>/workflows/<name>" <folder>
+```
+
+`<commit>` is a commit or a tag of this repository that has the package. The command needs a HyperFlow version newer than 1.13.0. It can also run with Docker, see the [README of HyperFlow](https://github.com/hyperflow-wms/hyperflow#readme).
+
+To run the workflow on one machine, fetch the package into a new folder `data` at the top of a checkout of this repository. Then start `./scripts/run.sh` there, as in [Running on a Single Machine](#running-on-a-single-machine). The script uses the worker image `hyperflowwms/montage-worker:6.0-latest`. The description names the exact image that the package was made for, `6.0-je1.4.3` with its digest.
+
+The description also has the credit text for the images, and what their archive says about a licence. The DSS images may not be used commercially.
+
+The workflow of M51 has run completely on one machine. The two of Rho Ophiuchi have not run yet as they are here. They ran on one node of a cluster as an earlier version of the generator made them, with the same images and tasks, but without the option `-n` of `mDiffFit` and with PNG pictures. The 10-degree run made its mosaics in 96 minutes on 48 cores. The mosaic of the band `h` has steps in its background: up to 26 counts on a sky of 405, and up to 53 next to the star Antares. The four picture tasks failed, and were repeated with JPEG.
+
 ### Prepare a ready-made package
 
 A ready-made package is for other people to run. Its images also have a copy in S3, at `https://s3p.cloud.cyfronet.pl/hyperflow-datasets/montage/<name>/`, where `<name>` is the name of the package folder. `scripts/add-image-copy.py` adds the addresses of this copy and the checksums of the files to the description. It does not copy the images.
@@ -120,8 +145,12 @@ A ready-made package is for other people to run. Its images also have a copy in 
 Use each package name only once, and do not change its images in S3 afterwards, because the name is part of their addresses.
 
 1. Copy `workflow.json`, `ro-crate-metadata.json` and the tables and headers that the description lists into a folder with the name of the package. Leave out the other files of `data`: `rc.txt` and `tc.txt` hold paths of your machine.
-2. Run `sha256sum *.fits > sums.txt` in the folder with the images, as they were downloaded. They can be on another machine.
-3. Run `scripts/add-image-copy.py <package folder> sums.txt`.
+2. Make these changes in the folder:
+   - In the description, replace the tag `6.0-latest` of the worker image with the tag of a version and its digest, in the form `6.0-je1.4.3@sha256:<digest>`. `docker pull` prints the digest. A tag alone can get a new image, so only the digest makes sure that the package keeps its worker.
+   - For DSS images, replace the last part of the DSS paragraph in the credit text, from "The copyright holders and the further texts" to the end of that paragraph, with the texts for the plates that the images come from. They are on the two pages that it names. The credit of another survey, such as 2MASS, is a paragraph of its own and stays. The header of each image names its survey and copyright holder.
+   - If `workflow.json` is larger than 50 MB, write it without indentation, with `python3 -m json.tool --compact workflow.json new.json`, and rename `new.json` to `workflow.json`. GitHub warns about files above 50 MB and refuses those above 100 MB.
+3. Run `sha256sum *.fits > sums.txt` in the folder with the images, as they were downloaded. They can be on another machine.
+4. Run `scripts/add-image-copy.py <package folder> sums.txt`.
 
 Each image then has two addresses, first the copy and then the original one. DSS images get no checksum, because the DSS archive writes the date of the request into each file. If a file or a checksum is missing, the script names it and leaves the description as it was. Run the script again after you change a file in the package.
 
